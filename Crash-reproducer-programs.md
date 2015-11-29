@@ -5,5 +5,12 @@ The are two tools that can help you identify and minimize the program that cause
 
 ```tools/execprog``` executes a single syzkaller program or a set of programs in various modes (once or loop indefinitely; in threaded/collide mode (see below), with or without coverage collection). You can start by running all programs in the crash log in a loop to check that at least one of them indeed crashes kernel: ```./execprog -executor=./executor -loop -procs=16 -cover=0 crash-log```. Then try to identify the single program that causes the crash, you can test programs with ```./execprog -executor=./executor -loop -procs=16 -cover=0 file-with-a-single-program```.
 
-Once you have a single program that causes the crash, try to minimize it by removing individual syscalls from the program (you can comment out single lines with # at the beginning of line). Again, test minimization with execprog tool.
+Once you have a single program that causes the crash, try to minimize it by removing individual syscalls from the program (you can comment out single lines with # at the beginning of line), and by removing unnecessary data (e.g. replacing ```&(0x7f0000001000)="73656c6600"``` syscall argument with ```&(0x7f0000001000)=nil```). You can also try to coalesce all mmap calls into a single mmap call that maps whole required area. Again, test minimization with ```execprog``` tool.
 
+Now that you have a minimized program, check if the crash still reproduces with ```./execprog -threaded=0 -collide=0``` flags. If not, then you will need to do some additional work later.
+
+Now, run ```prog2c``` tool on the program. It will give you executable C source. If the program does not contain special syscalls starting with syz_ and the crash reproduces with -threaded/collide=0 flags, then this C program should cause the crash as well.
+
+Syscalls starting with syz_ handled specially by executor. Check how exactly they are handled in https://github.com/google/syzkaller/blob/master/executor/executor.cc (search by "__NR_syz"), and replace these calls in your C program with actual code.
+
+If the crash id not reproducible with -threaded/collide=0 flags, then you need this last step. You can think of threaded/collide mode as if each syscall is executed in its own thread. To mode such execution mode, move individual syscalls into separate threads. You can see an example here: https://groups.google.com/d/msg/syzkaller/fHZ42YrQM-Y/Z4Xf-BbUDgAJ.
