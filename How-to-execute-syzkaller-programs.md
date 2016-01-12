@@ -15,12 +15,12 @@ $ go get github.com/google/syzkaller
 3. Build necessary syzkaller binaries:
 ```
 $ cd $GOPATH/src/github.com/google/syzkaller
-$ make executor execprog
+$ make execprog executor
 ```
 
 4. Copy binaries and the program to test machine:
 ```
-$ scp bin/syz-executor bin/syz-execprog program test@machine
+$ scp bin/syz-execprog bin/syz-executor program test@machine
 ```
 
 5. Run the program on the test machine:
