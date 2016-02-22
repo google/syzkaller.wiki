@@ -16,3 +16,9 @@ Now, run ```syz-prog2c``` tool on the program. It will give you executable C sou
 Syscalls starting with syz_ handled specially by executor. Check how exactly they are handled in https://github.com/google/syzkaller/blob/master/executor/executor.cc (search by "__NR_syz"), and replace these calls in your C program with actual code.
 
 If the crash id not reproducible with -threaded/collide=0 flags, then you need this last step. You can think of threaded/collide mode as if each syscall is executed in its own thread. To mode such execution mode, move individual syscalls into separate threads. You can see an example here: https://groups.google.com/d/msg/syzkaller/fHZ42YrQM-Y/Z4Xf-BbUDgAJ.
+
+This process is automated to some degree in the `syz-repro` utility. You need to give it your manager config and a crash report file:
+```
+./syz-repro -config my.cfg crash-qemu-1-1455745459265726910
+```
+It will try to find the offending program and minimize it. But since there are lots of factors that can affect reproducibility, it does not always work.
