@@ -8,14 +8,17 @@ From `syzkaller` checkout:
 ```
 go build -o bin/syz-manager ./syz-manager
 ```
+
 2. Build `syz-fuzzer` for arm64:
 ```
 GOARCH=arm64 go build -o bin/syz-fuzzer ./syz-fuzzer
 ```
+
 3. Build `syz-executor` for arm64:
 ```
 /android-ndk-r12b/toolchains/aarch64-linux-android-4.9/prebuilt/linux-x86_64/bin/aarch64-linux-android-g++ -I/android-ndk-r12b/sources/cxx-stl/llvm-libc++/libcxx/include --sysroot=/android-ndk-r12b/platforms/android-22/arch-arm64/ executor/executor.cc -O1 -g -Wall -static -o bin/syz-executor
 ```
+
 4. Create config with `"type": "adb"` and specify adb devices to use. For example:
 ```
 {
@@ -30,4 +33,5 @@ GOARCH=arm64 go build -o bin/syz-fuzzer ./syz-fuzzer
 	"procs": 16,
 	"disable_syscalls": ["syz_open_dev$console"]
 }
+
 5. Start `syz-manager -config adb.cfg` as usual.
