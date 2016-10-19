@@ -211,3 +211,5 @@
 * [bpf related use-after-free](http://seclists.org/oss-sec/2016/q2/332) CVE-2016-4794
 * [kernel BUG in dio_get_page](https://groups.google.com/d/msg/syzkaller/rCCyOHJHflI/Ik7IhXWzBAAJ)
 * [fs: WARNING in locks_unlink_lock_ctx (not holding proper lock)](https://groups.google.com/d/msg/syzkaller/9DFicr6njUw/aaX3dVtNBQAJ)
+* [net/sctp: use-after-free in __sctp_connect] (https://groups.google.com/forum/#!topic/syzkaller/W0swoIe25Eg)
+* [net/ipx: null-ptr-deref in ipxrtr_route_packet] (https://groups.google.com/forum/#!topic/syzkaller/xqRSxMxPVq0)
