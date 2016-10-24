@@ -216,3 +216,4 @@
 * [net/netlink: null-ptr-deref in netlink_dump/lock_acquire] (https://groups.google.com/forum/#!topic/syzkaller/Pk4VwBtZD2Y)
 * [net/dccp: warning in dccp_set_state] (https://groups.google.com/forum/#!topic/syzkaller/JdYwfv_22lA)
 * [net/sctp: slab-out-of-bounds in sctp_sf_ootb] (https://groups.google.com/forum/#!topic/syzkaller/pAUcHsUJbjk)
+* [net/ipv4: warning in inet_sock_destruct] (https://groups.google.com/forum/#!topic/syzkaller/8tMiUcdWx78)
