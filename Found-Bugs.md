@@ -214,3 +214,4 @@
 * [net/sctp: use-after-free in __sctp_connect] (https://groups.google.com/forum/#!topic/syzkaller/W0swoIe25Eg)
 * [net/ipx: null-ptr-deref in ipxrtr_route_packet] (https://groups.google.com/forum/#!topic/syzkaller/xqRSxMxPVq0)
 * [net/netlink: null-ptr-deref in netlink_dump/lock_acquire] (https://groups.google.com/forum/#!topic/syzkaller/Pk4VwBtZD2Y)
+* [net/dccp: warning in dccp_set_state] (https://groups.google.com/forum/#!topic/syzkaller/JdYwfv_22lA)
