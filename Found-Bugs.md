@@ -218,3 +218,4 @@
 * [net/sctp: slab-out-of-bounds in sctp_sf_ootb] (https://groups.google.com/forum/#!topic/syzkaller/pAUcHsUJbjk)
 * [net/ipv4: warning in inet_sock_destruct] (https://groups.google.com/forum/#!topic/syzkaller/8tMiUcdWx78)
 * [net/can: warning in bcm_connect/proc_register] (https://groups.google.com/forum/#!topic/syzkaller/ltCQQCE44pQ)
+* [net/dccp: warning in dccp_feat_clone_sp_val/__might_sleep] (https://groups.google.com/forum/#!topic/syzkaller/GDvJr49XK7g)
