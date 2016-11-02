@@ -221,3 +221,4 @@
 * [net/dccp: warning in dccp_feat_clone_sp_val/__might_sleep] (https://groups.google.com/forum/#!topic/syzkaller/GDvJr49XK7g)
 * [net/tcp: null-ptr-deref in __inet_lookup_listener/inet_exact_dif_match] (https://groups.google.com/forum/#!topic/syzkaller/zfXVCzJTXzQ)
 * [net/dccp: null-ptr-deref in dccp_v4_rcv/selinux_socket_sock_rcv_skb] (https://groups.google.com/forum/#!topic/syzkaller/nyrJEo2pUJs)
+* [net/dccp: null-ptr-deref in dccp_parse_options] (https://groups.google.com/forum/#!topic/syzkaller/_vGUxJLcdKY)
