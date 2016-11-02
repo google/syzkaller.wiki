@@ -219,3 +219,4 @@
 * [net/ipv4: warning in inet_sock_destruct] (https://groups.google.com/forum/#!topic/syzkaller/8tMiUcdWx78)
 * [net/can: warning in bcm_connect/proc_register] (https://groups.google.com/forum/#!topic/syzkaller/ltCQQCE44pQ)
 * [net/dccp: warning in dccp_feat_clone_sp_val/__might_sleep] (https://groups.google.com/forum/#!topic/syzkaller/GDvJr49XK7g)
+* [net/tcp: null-ptr-deref in __inet_lookup_listener/inet_exact_dif_match] (https://groups.google.com/forum/#!topic/syzkaller/zfXVCzJTXzQ)
