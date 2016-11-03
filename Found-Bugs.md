@@ -225,3 +225,4 @@
 * [net/dccp: null-ptr-deref in dccp_parse_options] (https://groups.google.com/forum/#!topic/syzkaller/_vGUxJLcdKY)
 * [net/ipv6: null-ptr-deref in inet6_bind] (https://groups.google.com/forum/#!topic/syzkaller/AdbicmLlFHk)
 * [net/netlink: global-out-of-bounds in genl_family_rcv_msg/validate_nla] (https://groups.google.com/forum/#!topic/syzkaller/6k-N84V-Z88)
+* [bpf: kernel BUG in htab_elem_free](https://groups.google.com/d/msg/syzkaller/NcK5XXQA-_o/DYskkVn1AwAJ)
