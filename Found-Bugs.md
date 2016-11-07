@@ -227,3 +227,4 @@
 * [net/netlink: global-out-of-bounds in genl_family_rcv_msg/validate_nla] (https://groups.google.com/forum/#!topic/syzkaller/6k-N84V-Z88)
 * [bpf: kernel BUG in htab_elem_free](https://groups.google.com/d/msg/syzkaller/NcK5XXQA-_o/DYskkVn1AwAJ)
 * [net/netlink: another global-out-of-bounds in genl_family_rcv_msg/validate_nla] (https://groups.google.com/forum/#!topic/syzkaller/BTjwhbtc9QE)
+* [net/tcp: warning in tcp_recvmsg] (https://groups.google.com/forum/#!topic/syzkaller/xpNRe_86Dog)
