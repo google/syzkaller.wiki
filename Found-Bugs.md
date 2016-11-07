@@ -229,3 +229,4 @@
 * [net/netlink: another global-out-of-bounds in genl_family_rcv_msg/validate_nla] (https://groups.google.com/forum/#!topic/syzkaller/BTjwhbtc9QE)
 * [net/tcp: warning in tcp_recvmsg] (https://groups.google.com/forum/#!topic/syzkaller/xpNRe_86Dog)
 * [net/sctp: null-ptr-deref in sctp_inet_listen] (https://groups.google.com/forum/#!topic/syzkaller/rngiXb8aNVk)
+* [net/l2tp: use-after-free write in l2tp_ip6_close] (https://groups.google.com/forum/#!topic/syzkaller/rXbAbqydmsw)
