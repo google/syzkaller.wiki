@@ -230,3 +230,4 @@
 * [net/tcp: warning in tcp_recvmsg] (https://groups.google.com/forum/#!topic/syzkaller/xpNRe_86Dog)
 * [net/sctp: null-ptr-deref in sctp_inet_listen] (https://groups.google.com/forum/#!topic/syzkaller/rngiXb8aNVk)
 * [net/l2tp: use-after-free write in l2tp_ip6_close] (https://groups.google.com/forum/#!topic/syzkaller/rXbAbqydmsw)
+* [tcp: take care of truncations done by sk_filter()](https://patchwork.ozlabs.org/patch/693484/)
