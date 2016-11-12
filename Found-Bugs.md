@@ -231,3 +231,7 @@
 * [net/sctp: null-ptr-deref in sctp_inet_listen] (https://groups.google.com/forum/#!topic/syzkaller/rngiXb8aNVk)
 * [net/l2tp: use-after-free write in l2tp_ip6_close] (https://groups.google.com/forum/#!topic/syzkaller/rXbAbqydmsw)
 * [tcp: take care of truncations done by sk_filter()](https://patchwork.ozlabs.org/patch/693484/)
+* [kvm: WARNING in __x86_set_memory_region](https://groups.google.com/d/msg/syzkaller/F3xBpkDRAiE/jdmpOIKtBgAJ)
+* [kvm: WARNING In kvm_apic_accept_events](https://groups.google.com/d/msg/syzkaller/1qxx4nU4hpE/qJlIQcWtBgAJ)
+* [kvm: GPF in __get_kvmclock_ns](https://groups.google.com/d/msg/syzkaller/A5cpi35KlkQ/a35IrBmoBgAJ)
+* [kvm: GPF in irq_bypass_unregister_consumer](https://groups.google.com/d/msg/syzkaller/Dz__GySpVr8/UQ5kpdWrBgAJ)
