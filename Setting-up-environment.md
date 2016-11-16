@@ -3,8 +3,8 @@
 ```
 svn checkout svn://gcc.gnu.org/svn/gcc/trunk $GCC
 cd $GCC
-svn ls -v ^/tags | grep gcc_6_2_0_release
-svn up -r 239652
+svn ls -v ^/tags | grep gcc_6_1_0_release
+svn up -r 235474
 mkdir build
 mkdir install
 cd build/
