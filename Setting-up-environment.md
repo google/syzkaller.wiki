@@ -81,6 +81,11 @@ qemu-system-x86_64 \
   2>&1 | tee vm.log
 ```
 
+To ssh to QEMU instance:
+``` bash
+ssh -i $IMAGE/ssh/id_rsa -p 10021 -o "StrictHostKeyChecking no" root@localhost
+```
+
 To kill QEMU instance:
 ``` bash
 kill $(cat vm.pid)
