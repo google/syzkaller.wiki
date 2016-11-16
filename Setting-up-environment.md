@@ -21,8 +21,9 @@ git clone https://github.com/torvalds/linux.git $KERNEL
 cd $KERNEL
 make defconfig
 make kvmconfig
-# Edit .config to set CONFIG_KASAN=y
+# Edit .config to set CONFIG_KCOV=y
 # Edit .config to set CONFIG_DEBUG_INFO=y
+# Edit .config to set CONFIG_KASAN=y
 make oldconfig
 # Select KASAN_INLINE when prompted, leave other options default
 make CC='$GCC/install/bin/gcc' -j64
