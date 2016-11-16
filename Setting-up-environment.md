@@ -36,7 +36,7 @@ sudo apt-get install debootstrap
 ```
 
 Use [this script](https://github.com/google/syzkaller/blob/master/tools/create-image.sh) to create a minimal Debian-wheezy Linux image.
-If you need additional packages or tool modify the script according to your needs.
+If you need additional packages or tools modify the script according to your needs.
 
 To install Trinity:
 ```
