@@ -72,7 +72,7 @@ qemu-system-x86_64 \
   -hda $IMAGE/wheezy.img \
   -m 2G \
   -smp 2 \
-  -net user,hostfwd=tcp::10022-:22 -net nic \
+  -net user,hostfwd=tcp::10021-:22 -net nic \
   -nographic \
   -kernel $KERNEL/arch/x86/boot/bzImage \
   -append "console=ttyS0 root=/dev/sda debug earlyprintk=serial slub_debug=QUZ"\
