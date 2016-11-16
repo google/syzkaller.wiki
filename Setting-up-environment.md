@@ -28,7 +28,7 @@ make oldconfig
 make CC='$GCC/install/bin/gcc' -j64
 ```
 
-You might also want to enable some other kernel configs as describe [here](https://github.com/google/syzkaller/wiki/Kernel-configs).
+You might also want to enable some other kernel configs as described [here](https://github.com/google/syzkaller/wiki/Kernel-configs).
 
 ## Image
 
