@@ -36,3 +36,8 @@ CONFIG_DEBUG_ATOMIC_SLEEP=y
 CONFIG_PROVE_RCU=y
 CONFIG_DEBUG_VM=y
 ```
+
+Disable the following configs:
+```
+# CONFIG_RANDOMIZE_BASE is not set
+```
