@@ -1,5 +1,6 @@
 _newer first_
 
+* [net/icmp: null-ptr-deref in icmp6_send] (https://groups.google.com/forum/#!topic/syzkaller/exfKDuH5sLI)
 * [net/can: use-after-free in bcm_rx_thr_flush] (https://groups.google.com/forum/#!topic/syzkaller/1kM2GFIzSBU)
 * [kvm: slab-out-of-bounds write in __apic_accept_irq](https://groups.google.com/d/msg/syzkaller/YWVsTBlRljk/xMwrqdOgCAAJ)
 * [mm: BUG in pgtable_pmd_page_dtor](https://groups.google.com/d/msg/syzkaller/JGNtVzSymvw/6VbQla2gCAAJ)
