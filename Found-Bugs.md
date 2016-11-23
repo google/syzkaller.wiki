@@ -42,7 +42,7 @@ _newer first_
 * [net/dccp: warning in dccp_feat_clone_sp_val/__might_sleep] (https://groups.google.com/forum/#!topic/syzkaller/GDvJr49XK7g)
 * [net/can: warning in bcm_connect/proc_register] (https://groups.google.com/forum/#!topic/syzkaller/ltCQQCE44pQ)
 * [net/ipv4: warning in inet_sock_destruct] (https://groups.google.com/forum/#!topic/syzkaller/8tMiUcdWx78)
-* [net/sctp: slab-out-of-bounds in sctp_sf_ootb] (https://groups.google.com/forum/#!topic/syzkaller/pAUcHsUJbjk)
+* [net/sctp: slab-out-of-bounds in sctp_sf_ootb] (https://groups.google.com/forum/#!topic/syzkaller/pAUcHsUJbjk) CVE-2016-9555
 * [net/dccp: warning in dccp_set_state] (https://groups.google.com/forum/#!topic/syzkaller/JdYwfv_22lA)
 * [net/netlink: bad unlock balance in netlink_diag_dump] (https://groups.google.com/forum/#!topic/syzkaller/Pk4VwBtZD2Y)
 * [net/netlink: null-ptr-deref in netlink_dump/lock_acquire] (https://groups.google.com/forum/#!topic/syzkaller/Pk4VwBtZD2Y)
