@@ -1,3 +1,5 @@
+These instructions are for Ubuntu 14.04 for fuzzing x86_64 kernel.
+
 ## GCC
 
 ``` bash
