@@ -1,5 +1,6 @@
 _newer first_
 
+* [net/udp: bug in skb_pull_rcsum] (https://groups.google.com/forum/#!topic/syzkaller/fVj7UJ6nOow)
 * [net/icmp: null-ptr-deref in icmp6_send] (https://groups.google.com/forum/#!topic/syzkaller/exfKDuH5sLI)
 * [net/can: use-after-free in bcm_rx_thr_flush] (https://groups.google.com/forum/#!topic/syzkaller/1kM2GFIzSBU)
 * [kvm: slab-out-of-bounds write in __apic_accept_irq](https://groups.google.com/d/msg/syzkaller/YWVsTBlRljk/xMwrqdOgCAAJ)
