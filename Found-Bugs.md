@@ -1,5 +1,6 @@
 _newer first_
 
+* [scsi: use-after-free in bio_copy_from_iter](https://groups.google.com/d/msg/syzkaller/Ut8nZJIJoEs/lhPdzXlSAgAJ)
 * [net/udp: bug in skb_pull_rcsum] (https://groups.google.com/forum/#!topic/syzkaller/fVj7UJ6nOow)
 * [net/icmp: null-ptr-deref in icmp6_send] (https://groups.google.com/forum/#!topic/syzkaller/exfKDuH5sLI)
 * [net/can: use-after-free in bcm_rx_thr_flush] (https://groups.google.com/forum/#!topic/syzkaller/1kM2GFIzSBU)
