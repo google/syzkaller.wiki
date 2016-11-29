@@ -33,8 +33,7 @@ GOARCH=arm64 go build -o bin/syz-fuzzer ./syz-fuzzer
 	"devices": ["ABCD000010"],
 	"cover": true,
 	"sandbox": "none",
-	"procs": 16,
-	"disable_syscalls": ["syz_open_dev$console"]
+	"procs": 8
 }
 ```
 
