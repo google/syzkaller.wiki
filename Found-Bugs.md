@@ -14,7 +14,7 @@ _newer first_
 * [net/udp: bug in skb_pull_rcsum] (https://groups.google.com/forum/#!topic/syzkaller/fVj7UJ6nOow)
 * [net/icmp: null-ptr-deref in icmp6_send] (https://groups.google.com/forum/#!topic/syzkaller/exfKDuH5sLI)
 * [net/can: use-after-free in bcm_rx_thr_flush] (https://groups.google.com/forum/#!topic/syzkaller/1kM2GFIzSBU)
-* [kvm: slab-out-of-bounds write in __apic_accept_irq](https://groups.google.com/d/msg/syzkaller/YWVsTBlRljk/xMwrqdOgCAAJ)
+* [kvm: slab-out-of-bounds write in __apic_accept_irq](https://groups.google.com/d/msg/syzkaller/YWVsTBlRljk/xMwrqdOgCAAJ) CVE-2016-9777
 * [mm: BUG in pgtable_pmd_page_dtor](https://groups.google.com/d/msg/syzkaller/JGNtVzSymvw/6VbQla2gCAAJ)
 * [logfs: GPF in logfs_alloc_inode](https://groups.google.com/d/msg/syzkaller/jj5WiCBNDh4/tYlsqCegCAAJ)
 * [mm, floppy: unkillable task faulting on fd0](https://groups.google.com/d/msg/syzkaller/v6X8nr-XMqY/AKvXMjqdCAAJ)
