@@ -18,9 +18,9 @@ _newer first_
 * [net: deadlock on genl_mutex](https://groups.google.com/d/msg/syzkaller/-YGhBYeg8Ew/jf9uD0maAgAJ)
 * [net: GPF in rt6_get_cookie](https://groups.google.com/d/msg/syzkaller/3uDn6P5bwzA/gdzgPxeYAgAJ)
 * [netlink: GPF in sock_sndtimeo](https://groups.google.com/d/msg/syzkaller/R_KZuzEDLeg/SkANc-yVAgAJ)
-* [scsi: use-after-free in bio_copy_from_iter](https://groups.google.com/d/msg/syzkaller/Ut8nZJIJoEs/lhPdzXlSAgAJ)
+* [scsi: use-after-free in bio_copy_from_iter](https://groups.google.com/d/msg/syzkaller/Ut8nZJIJoEs/lhPdzXlSAgAJ) CVE-2016-9576
 * [net/udp: bug in skb_pull_rcsum] (https://groups.google.com/forum/#!topic/syzkaller/fVj7UJ6nOow)
-* [net/icmp: null-ptr-deref in icmp6_send] (https://groups.google.com/forum/#!topic/syzkaller/exfKDuH5sLI)
+* [net/icmp: null-ptr-deref in icmp6_send] (https://groups.google.com/forum/#!topic/syzkaller/exfKDuH5sLI) CVE-2016-9919
 * [net/can: use-after-free in bcm_rx_thr_flush] (https://groups.google.com/forum/#!topic/syzkaller/1kM2GFIzSBU)
 * [kvm: slab-out-of-bounds write in __apic_accept_irq](https://groups.google.com/d/msg/syzkaller/YWVsTBlRljk/xMwrqdOgCAAJ) CVE-2016-9777
 * [mm: BUG in pgtable_pmd_page_dtor](https://groups.google.com/d/msg/syzkaller/JGNtVzSymvw/6VbQla2gCAAJ)
