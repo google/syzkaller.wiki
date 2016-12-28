@@ -41,3 +41,8 @@ Disable the following configs:
 ```
 # CONFIG_RANDOMIZE_BASE is not set
 ```
+
+Increase RCU stall timeout to reduce false positive rate:
+```
+CONFIG_RCU_CPU_STALL_TIMEOUT=60
+```
