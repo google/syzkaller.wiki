@@ -9,9 +9,10 @@ From `syzkaller` checkout:
 go build -o bin/syz-manager ./syz-manager
 ```
 
- - Build `syz-fuzzer` for arm64:
+ - Build `syz-fuzzer` and `syz-execprog` for arm64:
 ```
 GOARCH=arm64 go build -o bin/syz-fuzzer ./syz-fuzzer
+GOARCH=arm64 go build -o bin/syz-execprog ./tools/syz-execprog
 ```
 
  - Build `syz-executor` for arm64:
