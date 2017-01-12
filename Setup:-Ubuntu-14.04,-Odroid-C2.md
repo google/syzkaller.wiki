@@ -69,9 +69,11 @@ aarch64-linux  bin  include  lib  libexec  share
 
 ## Kernel
 
-http://forum.odroid.com/viewtopic.php?p=162045#p162045
+REF: http://forum.odroid.com/viewtopic.php?p=162045#p162045
 
-TODO: mkimage
+Install mkimage with arm64 support.
+You might have it by default, but it's not available on Ubuntu 14.04 in package repos.
+In this case download the package from [here](https://launchpad.net/ubuntu/xenial/amd64/u-boot-tools/2016.01+dfsg1-2ubuntu1) and use `sudo dpkg -i` to install.
 
 ```
 # $PREFIX is the path used while building and installing cross compiler
