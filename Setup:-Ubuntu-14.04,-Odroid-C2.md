@@ -63,7 +63,7 @@ You need to compile full GCC cross-compiler tool-chain for aarch64 as described 
 Use GCC revision 242378 (newer revisions should work as well, but weren't tested).
 The result should be a `$PREFIX` directory with cross-compiler, standard library headers, etc.
 ```
-$ ls ./prefix/
+$ ls $PREFIX
 aarch64-linux  bin  include  lib  libexec  share
 ```
 
