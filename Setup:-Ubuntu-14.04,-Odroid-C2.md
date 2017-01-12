@@ -162,7 +162,7 @@ cd $MOUNT_PATH/boot/
 cp boot.ini boot.ini.orig
 ```
 
-Replace the bootloader config `boot.ini` (based on the one taken from [here](http://forum.odroid.com/viewtopic.php?p=162045#p162045) with the following; don't forget to update `version`:
+Replace the bootloader config `boot.ini` (based on the one taken from [here](http://forum.odroid.com/viewtopic.php?p=162045#p162045)) with the following; don't forget to update `version`:
 ```
 ODROIDC2-UBOOT-CONFIG
 
