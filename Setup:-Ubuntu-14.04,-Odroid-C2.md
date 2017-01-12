@@ -69,8 +69,6 @@ aarch64-linux  bin  include  lib  libexec  share
 
 ## Kernel
 
-REF: http://forum.odroid.com/viewtopic.php?p=162045#p162045
-
 Install mkimage with arm64 support.
 You might have it by default, but it's not available on Ubuntu 14.04 in package repos.
 In this case download the package from [here](https://launchpad.net/ubuntu/xenial/amd64/u-boot-tools/2016.01+dfsg1-2ubuntu1) and use `sudo dpkg -i` to install.
@@ -88,7 +86,7 @@ git clone https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
 cd linux-next/
 ```
 
-Apply the following patch, otherwise building the kernel with newer GCC fails (patch taken from [here](https://patchwork.kernel.org/patch/9380181/)):
+Apply the following patch, otherwise building the kernel with newer GCC fails (the patch is taken from [here](https://patchwork.kernel.org/patch/9380181/)):
 ```
 diff --git a/Makefile b/Makefile
 index 512e47a53e9a..750873d6d11e 100644
@@ -108,7 +106,21 @@ index 512e47a53e9a..750873d6d11e 100644
  ifdef CONFIG_READABLE_ASM
 ```
 
-TODO: disable globals and stack
+Apply the following patch to disable KASAN bug detection on stack and globals (kernel doesn't boot, KASAN needs to be fixed):
+```
+diff --git a/scripts/Makefile.kasan b/scripts/Makefile.kasan
+index 9576775a86f6..8bc4eb36fc1b 100644
+--- a/scripts/Makefile.kasan
++++ b/scripts/Makefile.kasan
+@@ -11,7 +11,6 @@ CFLAGS_KASAN_MINIMAL := -fsanitize=kernel-address
+ 
+ CFLAGS_KASAN := $(call cc-option, -fsanitize=kernel-address \
+ 		-fasan-shadow-offset=$(KASAN_SHADOW_OFFSET) \
+-		--param asan-stack=1 --param asan-globals=1 \
+ 		--param asan-instrumentation-with-call-threshold=$(call_threshold))
+ 
+ ifeq ($(call cc-option, $(CFLAGS_KASAN_MINIMAL) -Werror),)
+```
 
 Configure the kernel:
 ``` bash
@@ -126,6 +138,7 @@ Build the kernel:
 ``` bash
 make -j48 dtbs Image modules LOCALVERSION=-xc2
 ```
+
 
 ``` bash
 #!/bin/bash
@@ -149,6 +162,8 @@ sync
 umount $MOUNT_PATH/boot
 umount $MOUNT_PATH/rootfs
 ```
+
+REF: http://forum.odroid.com/viewtopic.php?p=162045#p162045
 
 ```
 ODROIDC2-UBOOT-CONFIG
