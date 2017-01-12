@@ -1,10 +1,63 @@
-TODO
+These are the instructions to fuzz the kernel on an [Odroid C2](http://www.hardkernel.com/main/products/prdt_info.php) board.
+
+WIP.
 
 ## Hardware setup
 
-http://odroid.com/dokuwiki/doku.php?id=en:usb_uart_kit
+### Hardware you need
 
-TODO: network
+1. [Odroid C2 board](http://www.hardkernel.com/main/products/prdt_info.php)
+2. SD card (8 GB enough?)
+3. SD card reader (like [this one](https://www.amazon.de/gp/product/B009D79VH4/ref=oh_aui_detailpage_o06_s00?ie=UTF8&psc=1))
+3. [Power plug](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G134111972476)
+4. [USB-UART cable](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G134111883934)
+5. Ethernet cable
+6. USB Ethernet adapter (like [this one](https://www.amazon.de/Apple-MC704LL-A-USB-Ethernet-Adapter/dp/B00W7W9FK0/ref=dp_ob_title_ce))
+
+You can replace 5 and 6 with any networking hardware you prefer, the goal is to be have network access between the host machine and the Odroid board.
+
+### Setup Odroid
+
+1. Download and flash [Ubuntu image](http://odroid.com/dokuwiki/doku.php?id=en:c2_release_linux_ubuntu) onto SD card as described [here](http://odroid.com/dokuwiki/doku.php?id=en:odroid_flashing_tools)
+2. Connect USB-UART cable and install minicom as described [here](http://odroid.com/dokuwiki/doku.php?id=en:usb_uart_kit)
+3. Connect power plug, Odroid will start booting, make sure you see bootloader and kernel logs in minicom
+
+### Setup network
+
+1. Connect USB Ethernet adapter to the host machine
+2. Use Ethernet cable to connect Odroid and the host adapter.
+3. Use minicom (login: `odroid`, password `odroid`) to modify `/etc/network/interfaces` on Odroid:
+```
+auto eth0
+iface eth0 inet static
+	address 172.16.0.31
+	gateway 172.16.0.1
+	netmask 255.255.255.0
+```
+4. Setup the new interface on the host machine (though Network Manager or via `/etc/network/interfaces`):
+```
+auto eth1
+iface eth1 inet static
+	address 172.16.0.30
+	gateway 172.16.0.1
+	netmask 255.255.255.0
+```
+5. You should now be able to ssh to Odroid:
+```
+$ ssh odroid@172.16.0.31
+odroid@172.16.0.31's password: 
+Welcome to Ubuntu 16.04.1 LTS (GNU/Linux 4.9.0-rc6-xc2-00056-g08372dd4b91d-dirty aarch64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/advantage
+
+0 packages can be updated.
+0 updates are security updates.
+
+Last login: Thu Feb 11 11:30:51 2016
+odroid@odroid64:~$
+```
 
 ## Cross compiler
 
