@@ -76,14 +76,14 @@ You might have it by default, but it's not available on Ubuntu 14.04 in package 
 In this case download the package from [here](https://launchpad.net/ubuntu/xenial/amd64/u-boot-tools/2016.01+dfsg1-2ubuntu1) and use `sudo dpkg -i` to install.
 
 Set environment variables, they will be detected and used during kernel compilation:
-```
+``` bash
 export PATH="$PREFIX/bin:$PATH"
 export ARCH=arm64
 export CROSS_COMPILE=aarch64-linux-
 ```
 
 Clone, configure and build the linux-next kernel:
-```
+``` bash
 git clone https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
 cd linux-next/
 ```
@@ -108,8 +108,10 @@ index 512e47a53e9a..750873d6d11e 100644
  ifdef CONFIG_READABLE_ASM
 ```
 
+TODO: disable globals and stack
+
 Configure the kernel:
-```
+``` bash
 make defconfig
 # Edit .config to enable the following configs:
 # CONFIG_KCOV=y
@@ -121,11 +123,11 @@ make oldconfig
 ```
 
 Build the kernel:
-```
+``` bash
 make -j48 dtbs Image modules LOCALVERSION=-xc2
 ```
 
-```
+``` bash
 #!/bin/bash
 
 set -eux
