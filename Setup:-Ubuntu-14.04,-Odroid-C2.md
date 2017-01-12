@@ -25,6 +25,12 @@ export ARCH=arm64
 export CROSS_COMPILE=aarch64-linux-
 ```
 
+# TODO: config
+
+```
+make -j24 dtbs Image modules LOCALVERSION=-xc2
+```
+
 ```
 #!/bin/bash
 
