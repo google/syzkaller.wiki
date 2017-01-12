@@ -69,10 +69,6 @@ aarch64-linux  bin  include  lib  libexec  share
 
 ## Kernel
 
-Install mkimage with arm64 support.
-You might have it by default, but it's not available on Ubuntu 14.04 in package repos.
-In this case download the package from [here](https://launchpad.net/ubuntu/xenial/amd64/u-boot-tools/2016.01+dfsg1-2ubuntu1) and use `sudo dpkg -i` to install.
-
 Set environment variables, they will be detected and used during kernel compilation:
 ``` bash
 export PATH="$PREFIX/bin:$PATH"
@@ -80,14 +76,14 @@ export ARCH=arm64
 export CROSS_COMPILE=aarch64-linux-
 ```
 
-Clone, configure and build the linux-next kernel:
+Clone the linux-next kernel into `$KERNEL`:
 ``` bash
-git clone https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
-cd linux-next/
+git clone https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git $KERNEL
+cd $KERNEL
 ```
 
 Apply the following patch, otherwise building the kernel with newer GCC fails (the patch is taken from [here](https://patchwork.kernel.org/patch/9380181/)):
-```
+``` makefile
 diff --git a/Makefile b/Makefile
 index 512e47a53e9a..750873d6d11e 100644
 --- a/Makefile
@@ -107,7 +103,7 @@ index 512e47a53e9a..750873d6d11e 100644
 ```
 
 Apply the following patch to disable KASAN bug detection on stack and globals (kernel doesn't boot, KASAN needs to be fixed):
-```
+``` makefile
 diff --git a/scripts/Makefile.kasan b/scripts/Makefile.kasan
 index 9576775a86f6..8bc4eb36fc1b 100644
 --- a/scripts/Makefile.kasan
@@ -139,37 +135,41 @@ Build the kernel:
 make -j48 dtbs Image modules LOCALVERSION=-xc2
 ```
 
+## Installation
 
+Install `mkimage` util with arm64 support (part of the `u-boot-tools` package).
+You might have it by default, but it's not available on Ubuntu 14.04 in package repos.
+In this case download the package from [here](https://launchpad.net/ubuntu/xenial/amd64/u-boot-tools/2016.01+dfsg1-2ubuntu1) and use `sudo dpkg -i` to install.
+
+Insert SD card reader with SD card inside into the host machine.
+You should see two partitions automounted (or mount them manually), for example `sdb1` mounted at `$MOUNT_PATH/boot` and `sdb2` mounted at `$MOUNT_PATH/rootfs`.
+
+Build the kernel image:
 ``` bash
-#!/bin/bash
-
-set -eux
-
-ls $MOUNT_PATH/boot
-ls $MOUNT_PATH/rootfs
-
-source ../environment
-
-mkimage -A arm64 -O linux -T kernel -C none -a 0x1080000 -e 0x1080000 -n linux-next -d arch/arm64/boot/Image ../uImage
-
-make modules_install LOCALVERSION=-xc2 INSTALL_MOD_PATH=$MOUNT_PATH/rootfs/
-
-cp .config $MOUNT_PATH/boot/config-4.9.0-rc6-xc2-00056-g08372dd
-cp ../uImage $MOUNT_PATH/boot/uImage-4.9.0-rc6-xc2-00056-g08372dd
-cp ./arch/arm64/boot/dts/amlogic/meson-gxbb-odroidc2.dtb $MOUNT_PATH/boot/meson-gxbb-odroidc2-4.9.0-rc6-xc2-00056-g08372dd.dtb
-
-sync
-umount $MOUNT_PATH/boot
-umount $MOUNT_PATH/rootfs
+mkimage -A arm64 -O linux -T kernel -C none -a 0x1080000 -e 0x1080000 -n linux-next -d arch/arm64/boot/Image ./uImage
 ```
 
-REF: http://forum.odroid.com/viewtopic.php?p=162045#p162045
+Copy the kernel image, modules and device tree:
+``` bash
+KERNEL_VERSION=`cat ./include/config/kernel.release`
+cp ./uImage $MOUNT_PATH/boot/uImage-$KERNEL_VERSION
+make modules_install LOCALVERSION=-xc2 INSTALL_MOD_PATH=$MOUNT_PATH/rootfs/
+cp ./arch/arm64/boot/dts/amlogic/meson-gxbb-odroidc2.dtb $MOUNT_PATH/boot/meson-gxbb-odroidc2-$KERNEL_VERSION.dtb
+cp .config $MOUNT_PATH/boot/config-$KERNEL_VERSION
+```
 
+Backup the old bootloader config:
+``` bash
+cd $MOUNT_PATH/boot/
+cp boot.ini boot.ini.original
+```
+
+Replace the bootloader config `boot.ini` (based on the one taken from [here](http://forum.odroid.com/viewtopic.php?p=162045#p162045) with the following; don't forget to update `version`:
 ```
 ODROIDC2-UBOOT-CONFIG
 
-# Update the kernel version to boot to next kernel
-setenv version 4.9.0-rc6-xc2-00056-g08372dd
+# Set version to $KERNEL_VERSION
+setenv version 4.10.0-rc3-next-20170112-xc2-dirty
 setenv uImage uImage-${version}
 setenv fdtbin meson-gxbb-odroidc2-${version}.dtb
 
@@ -178,9 +178,7 @@ setenv fdt_high      0xffffffff
 setenv uimage_addr_r 0x01080000
 setenv fdtbin_addr_r 0x01000000
 
-# update below root=/dev/mmcblk0p2 for microsd card
-# update below root=/dev/mmcblk1p2 for eMMMC card
-# TODO
+# You might need to use root=/dev/mmcblk0p2 below, try booing and see if the current one works.
 setenv bootargs "console=ttyAML0,115200 root=/dev/mmcblk1p2 rootwait ro fsck.fix=yes net.ifnames=0 oops=panic panic_on_warn=1"
 
 fatload mmc 0:1 ${fdtbin_addr_r} ${fdtbin}
@@ -188,8 +186,18 @@ fatload mmc 0:1 ${uimage_addr_r} ${uImage}
 bootm ${uimage_addr_r} - ${fdtbin_addr_r}
 ```
 
+Sync and unmount:
+``` bash
+sync
+umount $MOUNT_PATH/boot
+umount $MOUNT_PATH/rootfs
+```
+
+Now plug the SD card in the Odroid and try booting.
+
 ## Syzkaller
 
 TODO: cert
+
 TODO: cross compile
 
