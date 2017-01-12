@@ -27,43 +27,45 @@ You can replace 5 and 6 with any networking hardware you prefer, the goal is to 
 1. Connect USB Ethernet adapter to the host machine
 2. Use Ethernet cable to connect Odroid and the host adapter.
 3. Use minicom (login: `odroid`, password `odroid`) to modify `/etc/network/interfaces` on Odroid:
-```
-auto eth0
-iface eth0 inet static
-	address 172.16.0.31
-	gateway 172.16.0.1
-	netmask 255.255.255.0
-```
+
+    ```
+    auto eth0
+    iface eth0 inet static
+    	address 172.16.0.31
+    	gateway 172.16.0.1
+    	netmask 255.255.255.0
+    ```
+
 4. Setup the new interface on the host machine (though Network Manager or via `/etc/network/interfaces`):
+
+    ```
+    auto eth1
+    iface eth1 inet static
+    	address 172.16.0.30
+    	gateway 172.16.0.1
+    	netmask 255.255.255.0
+    ```
+
+5. You should now be able to ssh to Odroid (login: `odroid`, password `odroid`):
+
+    ```
+    $ ssh odroid@172.16.0.31
+    odroid@172.16.0.31's password: 
+    Welcome to Ubuntu 16.04.1 LTS (GNU/Linux 4.9.0-rc6-xc2-00056-g08372dd4b91d-dirty aarch64)
+    ...
+    Last login: Thu Feb 11 11:30:51 2016
+    odroid@odroid64:~$
+    ```
+
+## Cross-compiler
+
+You need to compile full GCC cross-compiler tool-chain for aarch64 as described [here](http://preshing.com/20141119/how-to-build-a-gcc-cross-compiler/) (including the standard libraries).
+Use GCC revision 242378 (newer revisions should work as well, but weren't tested).
+The result should be a `$PREFIX` directory with cross-compiler, standard library headers, etc.
 ```
-auto eth1
-iface eth1 inet static
-	address 172.16.0.30
-	gateway 172.16.0.1
-	netmask 255.255.255.0
+$ ls ./prefix/
+aarch64-linux  bin  include  lib  libexec  share
 ```
-5. You should now be able to ssh to Odroid:
-```
-$ ssh odroid@172.16.0.31
-odroid@172.16.0.31's password: 
-Welcome to Ubuntu 16.04.1 LTS (GNU/Linux 4.9.0-rc6-xc2-00056-g08372dd4b91d-dirty aarch64)
-
- * Documentation:  https://help.ubuntu.com
- * Management:     https://landscape.canonical.com
- * Support:        https://ubuntu.com/advantage
-
-0 packages can be updated.
-0 updates are security updates.
-
-Last login: Thu Feb 11 11:30:51 2016
-odroid@odroid64:~$
-```
-
-## Cross compiler
-
-TODO: gcc version
-
-http://preshing.com/20141119/how-to-build-a-gcc-cross-compiler/
 
 ## Kernel
 
@@ -129,4 +131,9 @@ fatload mmc 0:1 ${fdtbin_addr_r} ${fdtbin}
 fatload mmc 0:1 ${uimage_addr_r} ${uImage}
 bootm ${uimage_addr_r} - ${fdtbin_addr_r}
 ```
+
+## Syzkaller
+
+TODO: cert
+TODO: cross compile
 
