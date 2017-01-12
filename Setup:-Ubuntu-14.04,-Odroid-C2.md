@@ -177,7 +177,7 @@ setenv uimage_addr_r 0x01080000
 setenv fdtbin_addr_r 0x01000000
 
 # You might need to use root=/dev/mmcblk0p2 below, try booing and see if the current one works.
-setenv bootargs "console=ttyAML0,115200 root=/dev/mmcblk1p2 rootwait ro fsck.fix=yes net.ifnames=0 oops=panic panic_on_warn=1"
+setenv bootargs "console=ttyAML0,115200 root=/dev/mmcblk1p2 rootwait ro fsck.fix=yes net.ifnames=0 oops=panic panic_on_warn=1 systemd.show_status=no"
 
 fatload mmc 0:1 ${fdtbin_addr_r} ${fdtbin}
 fatload mmc 0:1 ${uimage_addr_r} ${uImage}
@@ -196,6 +196,14 @@ The new kernel should now be used.
 It makes sense to ensure that you still can ssh into Odroid.
 
 ## Syzkaller
+
+```
+ssh
+vim /etc/sysctl.conf
+kernel.printk = 7 4 1 3
+sysctl -p
+echo Some message > /dev/kmsg
+```
 
 TODO: cert
 
