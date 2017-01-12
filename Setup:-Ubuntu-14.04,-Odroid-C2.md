@@ -158,7 +158,7 @@ cp ./arch/arm64/boot/dts/amlogic/meson-gxbb-odroidc2.dtb $MOUNT_PATH/boot/meson-
 cp .config $MOUNT_PATH/boot/config-$KERNEL_VERSION
 ```
 
-Backup the old bootloader config:
+Backup the old bootloader config; if something doesn't work with the new kernel, you can always roll back to the old one by restoring `boot.ini`:
 ``` bash
 cd $MOUNT_PATH/boot/
 cp boot.ini boot.ini.original
