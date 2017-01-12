@@ -137,7 +137,7 @@ make -j48 dtbs Image modules LOCALVERSION=-xc2
 
 ## Installation
 
-Install `mkimage` util with arm64 support (part of the `u-boot-tools` package).
+Install the `mkimage` util with arm64 support (part of the `u-boot-tools` package).
 You might have it by default, but it's not available on Ubuntu 14.04 in package repos.
 In this case download the package from [here](https://launchpad.net/ubuntu/xenial/amd64/u-boot-tools/2016.01+dfsg1-2ubuntu1) and use `sudo dpkg -i` to install.
 
