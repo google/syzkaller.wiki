@@ -1,7 +1,5 @@
 These are the instructions to fuzz the kernel on an [Odroid C2](http://www.hardkernel.com/main/products/prdt_info.php) board.
 
-WIP.
-
 ## Hardware setup
 
 ### Hardware you need
@@ -118,7 +116,7 @@ index 9576775a86f6..8bc4eb36fc1b 100644
  ifeq ($(call cc-option, $(CFLAGS_KASAN_MINIMAL) -Werror),)
 ```
 
-Configure the kernel:
+Configure the kernel (you might wan't to enable more configs as listed [here](https://github.com/google/syzkaller/wiki/Kernel-configs)):
 ``` bash
 make defconfig
 # Edit .config to enable the following configs:
