@@ -141,7 +141,7 @@ Install the `mkimage` util with arm64 support (part of the `u-boot-tools` packag
 You might have it by default, but it's not available on Ubuntu 14.04 in package repos.
 In this case download the package from [here](https://launchpad.net/ubuntu/xenial/amd64/u-boot-tools/2016.01+dfsg1-2ubuntu1) and use `sudo dpkg -i` to install.
 
-Insert SD card reader with SD card inside into the host machine.
+Insert the SD card reader with the SD card inside into the host machine.
 You should see two partitions automounted (or mount them manually), for example `sdb1` mounted at `$MOUNT_PATH/boot` and `sdb2` mounted at `$MOUNT_PATH/rootfs`.
 
 Build the kernel image:
@@ -193,7 +193,7 @@ umount $MOUNT_PATH/boot
 umount $MOUNT_PATH/rootfs
 ```
 
-Now plug the SD card in the Odroid and try booting.
+Now plug the SD card into the Odroid board and try booting.
 
 ## Syzkaller
 
