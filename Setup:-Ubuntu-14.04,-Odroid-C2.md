@@ -209,3 +209,9 @@ TODO: cert
 
 TODO: cross compile
 
+```
+GOARCH=arm64 go build -o bin/syz-fuzzer ./syz-fuzzer
+GOARCH=arm64 go build -o bin/syz-execprog ./tools/syz-execprog
+$PREFIX/bin/aarch64-linux-gcc executor/executor.cc -O1 -g -Wall -static -o bin/syz-executor -lpthread
+```
+
