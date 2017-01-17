@@ -1,4 +1,4 @@
-These instructions are for Ubuntu 14.04 for fuzzing x86_64 kernel.
+These are the instructions on how to fuzz the x86_64 kernel in a QEMU with Ubuntu 14.04 on the host machine and Debian Wheezy in the QEMU instances.
 
 ## GCC
 
