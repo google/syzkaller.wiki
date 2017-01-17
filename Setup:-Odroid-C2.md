@@ -1,4 +1,4 @@
-These are the instructions to fuzz the kernel on an [Odroid C2](http://www.hardkernel.com/main/products/prdt_info.php) board using Ubuntu 14.04 on the host machine and Ubuntu on the Odroid.
+These are the instructions on how to fuzz the kernel on an [Odroid C2](http://www.hardkernel.com/main/products/prdt_info.php) board using Ubuntu 14.04 on the host machine and Ubuntu on the Odroid.
 
 ## Hardware setup
 
@@ -196,6 +196,8 @@ The new kernel should now be used.
 It makes sense to ensure that you still can ssh into Odroid.
 
 ## Syzkaller
+
+This part is still a work-in-progress.
 
 ```
 ssh
