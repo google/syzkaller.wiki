@@ -37,7 +37,8 @@ Once you have obtained the source code for the linux kernel you wish to fuzz, do
     $ ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- make defconfig
     $ vim .config
 
-Change the following options :-
+Change the following options :
+```
     CONFIG_KCOV=y
     CONFIG_KASAN=y
     CONFIG_DEBUG_INFO=y
@@ -47,8 +48,10 @@ Change the following options :-
     CONFIG_NET_9P=y
     CONFIG_NET_9P_VIRTIO=y
     CONFIG_CROSS_COMPILE="aarch64-linux-gnu-"
-
+```
+```
     $ ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- make -j40
+```
 
 If the build was successful, you should have a “arch/arm64/boot/Image” file.
 
