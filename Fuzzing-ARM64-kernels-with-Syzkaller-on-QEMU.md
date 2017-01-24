@@ -57,6 +57,7 @@ If the build was successful, you should have a “arch/arm64/boot/Image” file.
 
 # Obtain qemu for ARM64
 Obtain the QEMU source from git or from the latest source release.
+
     $ ./configure
     $ make -j40
 
@@ -94,12 +95,14 @@ Comment out the line
 Next we set up ssh. Create an ssh keypair locally and copy the public key to “/authorized_keys” in /. Ensure that you do not set a passphrase when creating this key.
 
 Open /etc/ssh/sshd_config and modify the following lines as shown below.
+
     PermitRootLogin yes
     PubkeyAuthentication yes
     AuthorizedKeysFile      /authorized_keys
     PasswordAuthentication yes
 
 Reboot the machine, and ensure that you can ssh from host to guest as.
+
     $ ssh -i /path/to/id_rsa root@localhost -P10023
 
 # Build syzkaller
