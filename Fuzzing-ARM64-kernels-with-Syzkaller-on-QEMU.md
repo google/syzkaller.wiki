@@ -85,6 +85,7 @@ At the top of /etc/init.d/S50sshd add the following lines :-
     chmod 777 /sys/kernel/debug/kcov
 
 Comment out the line 
+
     /usr/bin/ssh-keygen -A
 
 Next we set up ssh. Create an ssh keypair locally and copy the public key to “/authorized_keys” in /. Ensure that you do not set a passphrase when creating this key.
