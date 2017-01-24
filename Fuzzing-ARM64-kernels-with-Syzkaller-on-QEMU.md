@@ -2,7 +2,7 @@ This document will detail the steps involved in setting up a Syzkaller instance 
 
 
 # Create a disk image
-We will use buildroot to create the disk image. You can obtain buildroot from here. Extract the tarball and perform a “make menuconfig” inside it. Choose the following options.
+We will use buildroot to create the disk image. You can obtain buildroot from [here](https://buildroot.uclibc.org/download.html). Extract the tarball and perform a “make menuconfig” inside it. Choose the following options.
 
     Target options
 	    Target Architecture - Aarch64 (little endian)
