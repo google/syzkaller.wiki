@@ -128,6 +128,6 @@ A sample config file that exercises the required options are shown below. Modify
     "bin": "/path/to/qemu-system-aarch64",
     "bin_args": "-machine virt -cpu cortex-a57",
     "cmdline": "console=ttyAMA0 root=/dev/vda"
-}
+    }
 
 At this point, you should be able to visit localhost:56700 and view the results of the fuzzing.
