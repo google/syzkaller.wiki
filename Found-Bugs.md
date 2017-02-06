@@ -1,5 +1,6 @@
 _newer first_
 
+* [net/kcm: WARNING in kcm_write_msgs](https://groups.google.com/d/msg/syzkaller/vsh_MSFHizg/Uf-GzB1UBgAJ)
 * [tcp: avoid infinite loop in tcp_splice_read()](https://www.mail-archive.com/netdev@vger.kernel.org/msg151936.html)
 * [tun: read vnet_hdr_sz once](http://patchwork.ozlabs.org/patch/723964/)
 * [macvtap: read vnet_hdr_size once](http://patchwork.ozlabs.org/patch/723965/)
