@@ -1,5 +1,10 @@
 _newer first_
 
+* [tcp: avoid infinite loop in tcp_splice_read()](https://www.mail-archive.com/netdev@vger.kernel.org/msg151936.html)
+* [tun: read vnet_hdr_sz once](http://patchwork.ozlabs.org/patch/723964/)
+* [macvtap: read vnet_hdr_size once](http://patchwork.ozlabs.org/patch/723965/)
+* [udp: properly cope with csum errors](https://patchwork.ozlabs.org/patch/724263/)
+* [ipv6: tcp: add a missing tcp_v6_restore_cb()](https://git.kernel.org/cgit/linux/kernel/git/davem/net.git/commit/?id=7892032cfe67f4bde6fc2ee967e45a8fbaf33756)
 * [ip6_gre: fix ip6gre_err() invalid reads](https://patchwork.ozlabs.org/patch/724187/)
 * [ipv4: keep skb->dst around in presence of IP options](https://patchwork.ozlabs.org/patch/724136/)
 * [net: use a work queue to defer net_disable_timestamp() work](https://patchwork.ozlabs.org/patch/723251/)
