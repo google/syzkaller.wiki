@@ -1,5 +1,7 @@
 _newer first_
 
+* [net: warning in inet_sock_destruct](https://groups.google.com/forum/#!topic/syzkaller/QwkU6JMkjBg)
+* [net/pptp: use-after-free in dst_release](https://groups.google.com/forum/#!topic/syzkaller/ZR9QP3JNE18)
 * [net/udp: slab-out-of-bounds in udp_recvmsg/do_csum] (https://groups.google.com/forum/#!topic/syzkaller/vCUAq86bJaA)
 * [WARNING in skb_warn_bad_offload](https://patchwork.ozlabs.org/patch/722135/)
 * [tty: panic in tty_ldisc_restore](https://groups.google.com/d/msg/syzkaller/ty5IhaYWVp8/aTN_hZ8qBQAJ)
