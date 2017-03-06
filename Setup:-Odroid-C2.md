@@ -217,3 +217,11 @@ GOARCH=arm64 go build -o bin/syz-execprog ./tools/syz-execprog
 $PREFIX/bin/aarch64-linux-gcc executor/executor.cc -O1 -g -Wall -static -o bin/syz-executor -lpthread
 ```
 
+```
+sudo apt-get install libusb-1.0-0-dev
+
+# Fork of https://github.com/libusb/libusb
+# with compatibility with Ubuntu libusb.
+go get github.com/xairy/libusb
+```
+
