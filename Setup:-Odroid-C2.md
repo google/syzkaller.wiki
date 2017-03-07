@@ -230,3 +230,5 @@ $ cat /etc/udev/rules.d/10-local.rules
 SUBSYSTEM=="usb", ATTR{idVendor}=="2001", ATTR{idProduct}=="f103", MODE="0664", GROUP="plugdev"
 ```
 replug!
+
+http://xmodulo.com/automatic-filesystem-checks-repair-linux.html
