@@ -1,5 +1,6 @@
 _newer first_
 
+* [local privilege escalation flaw in n_hdlc](http://www.openwall.com/lists/oss-security/2017/03/07/6) CVE-2017-2636
 * [netlink: GPF in netlink_unicast](https://groups.google.com/d/msg/syzkaller/AN-WbVHU0hw/iMmJEUSbEAAJ)
 * [perf: use-after-free in perf_release](https://groups.google.com/d/msg/syzkaller/_P-SyZtwVXk/RhO-VB2YEAAJ)
 * [net/ipv6: null-ptr-deref in ip6mr_sk_done](https://groups.google.com/forum/#!topic/syzkaller/H8hyTRfCClI)
