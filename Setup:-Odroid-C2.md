@@ -225,4 +225,8 @@ https://gist.github.com/xairy/37264952ff35da6e7dcf51ef486368e5
 
 
 http://www.janosgyerik.com/adding-udev-rules-for-usb-debugging-android-devices/
+```
+$ cat /etc/udev/rules.d/10-local.rules
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="2001", ATTR{idProduct}=="f103", MODE="0664", GROUP="plugdev"
+```
 
