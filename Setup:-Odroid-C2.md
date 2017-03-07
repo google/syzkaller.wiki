@@ -220,8 +220,9 @@ $PREFIX/bin/aarch64-linux-gcc executor/executor.cc -O1 -g -Wall -static -o bin/s
 ```
 sudo apt-get install libusb-1.0-0-dev
 
-# Fork of https://github.com/libusb/libusb
-# with compatibility with Ubuntu libusb.
-go get github.com/xairy/libusb
 ```
+https://gist.github.com/xairy/37264952ff35da6e7dcf51ef486368e5
+
+
+http://www.janosgyerik.com/adding-udev-rules-for-usb-debugging-android-devices/
 
