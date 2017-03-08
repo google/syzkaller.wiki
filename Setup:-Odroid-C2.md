@@ -232,3 +232,5 @@ SUBSYSTEM=="usb", ATTR{idVendor}=="2001", ATTR{idProduct}=="f103", MODE="0664", 
 replug!
 
 http://xmodulo.com/automatic-filesystem-checks-repair-linux.html
+
+CONFIG_DEBUG_INFO?
