@@ -13,6 +13,7 @@ Below I described one the particular setup that I used.
 If you do use different setup, you will need to update syzkaller manager implementation (TODO: add link).
 
 List of hardware:
+
 1. [Odroid C2 board](http://www.hardkernel.com/main/products/prdt_info.php)
 2. SD card (8 GB should be enough)
 3. SD card reader (like [this one](https://www.amazon.de/gp/product/B009D79VH4/ref=oh_aui_detailpage_o06_s00?ie=UTF8&psc=1))
