@@ -2,17 +2,25 @@ These are the instructions on how to fuzz the kernel on an [Odroid C2](http://ww
 
 ## Hardware setup
 
-### Hardware you need
+### Required hardware
 
+Your hardware setup should satisfy the following requirements:
+1. Host machine should be able to read Odroid kernel logs.
+2. Host machine should be able to ssh to the Odroid board.
+3. Host machine should be able to forcefully reboot the Odroid.
+
+Below I described one the particular setup that I used.
+If you do use different setup, you will need to update syzkaller manager implementation (TODO: add link).
+
+List of hardware:
 1. [Odroid C2 board](http://www.hardkernel.com/main/products/prdt_info.php)
-2. SD card (8 GB enough?)
+2. SD card (8 GB should be enough)
 3. SD card reader (like [this one](https://www.amazon.de/gp/product/B009D79VH4/ref=oh_aui_detailpage_o06_s00?ie=UTF8&psc=1))
-3. [Power plug](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G134111972476)
 4. [USB-UART cable](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G134111883934)
-5. Ethernet cable
-6. USB Ethernet adapter (like [this one](https://www.amazon.de/Apple-MC704LL-A-USB-Ethernet-Adapter/dp/B00W7W9FK0/ref=dp_ob_title_ce))
+5. USB Ethernet adapter (like [this one](https://www.amazon.de/Apple-MC704LL-A-USB-Ethernet-Adapter/dp/B00W7W9FK0/ref=dp_ob_title_ce))
+6. Ethernet cable
+7. USB hub with [Per Port Power Switching support](http://www.gniibe.org/development/ac-power-control-by-USB-hub/index.html) (like D-Link DUB H7, **Silver** edition).
 
-You can replace 5 and 6 with any networking hardware you prefer, the goal is to be have network access between the host machine and the Odroid board.
 
 ### Setup Odroid
 
@@ -243,5 +251,3 @@ SUBSYSTEM=="usb", ATTR{idVendor}=="2001", ATTR{idProduct}=="f103", MODE="0664", 
 replug!
 
 http://xmodulo.com/automatic-filesystem-checks-repair-linux.html
-
-CONFIG_DEBUG_INFO?
