@@ -218,7 +218,9 @@ scp ./ssh/id_rsa.pub root@172.16.0.31:/root/.ssh/authorized_keys
 ssh -i ./ssh/id_rsa root@172.16.0.31
 ```
 
-TODO: cross compile
+```
+ssh -i ./ssh/id_rsa root@172.16.0.31 "mkdir /data/"
+```
 
 ```
 GOARCH=arm64 go build -o bin/syz-fuzzer ./syz-fuzzer
