@@ -34,12 +34,7 @@ You can replace 5 and 6 with any networking hardware you prefer, the goal is to 
     	netmask 255.255.255.0
     ```
 
-4. Restart `eth0` interface on Odroid:
-
-    ```
-    sudo ifdown eth0
-    sudo ifup eth0
-    ```
+4. Reboot Odroid.
 
 5. Setup the new interface on the host machine (though Network Manager or via `/etc/network/interfaces`):
 
