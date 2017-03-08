@@ -34,7 +34,14 @@ You can replace 5 and 6 with any networking hardware you prefer, the goal is to 
     	netmask 255.255.255.0
     ```
 
-4. Setup the new interface on the host machine (though Network Manager or via `/etc/network/interfaces`):
+4. Restart `eth0` interface on Odroid:
+
+    ```
+    sudo ifdown eth0
+    sudo ifup eth0
+    ```
+
+5. Setup the new interface on the host machine (though Network Manager or via `/etc/network/interfaces`):
 
     ```
     auto eth1
@@ -44,7 +51,7 @@ You can replace 5 and 6 with any networking hardware you prefer, the goal is to 
     	netmask 255.255.255.0
     ```
 
-5. You should now be able to ssh to Odroid (login: `odroid`, password `odroid`):
+6. You should now be able to ssh to Odroid (login: `odroid`, password `odroid`):
 
     ```
     $ ssh odroid@172.16.0.31
