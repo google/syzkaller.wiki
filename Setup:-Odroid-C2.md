@@ -72,7 +72,7 @@ Some message
     	netmask 255.255.255.0
     ```
 
-6. You should now be able to ssh to Odroid (login: `root`, password `odroid`):
+6. You should now be able to ssh to Odroid (user `root`, password `odroid`):
 
     ``` bash
     $ ssh root@172.16.0.31
