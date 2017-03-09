@@ -25,15 +25,31 @@ If you decide to use a different setup, you will need to update Odroid-related c
 
 ### Setup Odroid
 
-1. Download and flash [Ubuntu image](http://odroid.com/dokuwiki/doku.php?id=en:c2_release_linux_ubuntu) onto SD card as described [here](http://odroid.com/dokuwiki/doku.php?id=en:odroid_flashing_tools)
-2. Connect USB-UART cable and install minicom as described [here](http://odroid.com/dokuwiki/doku.php?id=en:usb_uart_kit)
-3. Connect power plug, Odroid will start booting, make sure you see bootloader and kernel logs in minicom
+1. Download and flash [Ubuntu image](http://odroid.com/dokuwiki/doku.php?id=en:c2_release_linux_ubuntu) onto SD card as described [here](http://odroid.com/dokuwiki/doku.php?id=en:odroid_flashing_tools).
+2. Connect USB-UART cable and install minicom as described [here](http://odroid.com/dokuwiki/doku.php?id=en:usb_uart_kit).
+3. Connect power plug, Odroid will start booting, make sure you see bootloader and kernel logs in minicom.
+
+When `systemd` starts Odroid stops sending kernel logs to UART.
+To fix this login to the Odroid board and add `kernel.printk = 7 4 1 3` line to `/etc/sysctl.conf` and then do `sysctl -p`:
+``` bash
+$ cat /etc/sysctl.conf | tail -n 1
+kernel.printk = 7 4 1 3
+$ sysctl -p
+kernel.printk = 7 4 1 3
+```
+
+Now make sure you can see kernel messages in minicom:
+```
+$ echo "Some message" | sudo tee /dev/kmsg
+Some message
+[  233.128597] Some message
+```
 
 ### Setup network
 
 1. Connect USB Ethernet adapter to the host machine.
 2. Use Ethernet cable to connect Odroid and the host adapter.
-3. Use minicom (login: `root`, password `odroid`) to modify `/etc/network/interfaces` on Odroid:
+3. Use minicom (login: `odroid`, password `odroid`) to modify `/etc/network/interfaces` on Odroid:
 
     ```
     auto eth0
@@ -130,17 +146,17 @@ cd $KERNEL
 Apply the following patch, otherwise building the kernel with newer GCC fails (the patch is taken from [here](https://patchwork.kernel.org/patch/9380181/)):
 ``` makefile
 diff --git a/Makefile b/Makefile
-index 512e47a53e9a..750873d6d11e 100644
+index 165cf9783a5d..ff8b40dca9e2 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -641,6 +641,11 @@  endif
+@@ -653,6 +653,11 @@ KBUILD_CFLAGS += $(call cc-ifversion, -lt, 0409, \
  # Tell gcc to never replace conditional load with a non-conditional one
- KBUILD_CFLAGS	+= $(call cc-option,--param=allow-store-data-races=0)
+ KBUILD_CFLAGS  += $(call cc-option,--param=allow-store-data-races=0)
  
 +# Stop gcc from converting switches into a form that defeats dead code
 +# elimination and can subsequently lead to calls to intentionally
 +# undefined functions appearing in the final link.
-+KBUILD_CFLAGS	+= $(call cc-option,--param=max-fsm-thread-path-insns=1)
++KBUILD_CFLAGS  += $(call cc-option,--param=max-fsm-thread-path-insns=1)
 +
  include scripts/Makefile.gcc-plugins
  
@@ -156,9 +172,9 @@ index 9576775a86f6..8bc4eb36fc1b 100644
 @@ -11,7 +11,6 @@ CFLAGS_KASAN_MINIMAL := -fsanitize=kernel-address
  
  CFLAGS_KASAN := $(call cc-option, -fsanitize=kernel-address \
- 		-fasan-shadow-offset=$(KASAN_SHADOW_OFFSET) \
--		--param asan-stack=1 --param asan-globals=1 \
- 		--param asan-instrumentation-with-call-threshold=$(call_threshold))
+                -fasan-shadow-offset=$(KASAN_SHADOW_OFFSET) \
+-               --param asan-stack=1 --param asan-globals=1 \
+                --param asan-instrumentation-with-call-threshold=$(call_threshold))
  
  ifeq ($(call cc-option, $(CFLAGS_KASAN_MINIMAL) -Werror),)
 ```
@@ -214,7 +230,7 @@ Replace the bootloader config `boot.ini` (based on the one taken from [here](htt
 ODROIDC2-UBOOT-CONFIG
 
 # Set version to $KERNEL_VERSION
-setenv version 4.10.0-rc3-next-20170112-xc2-dirty
+setenv version 4.11.0-rc1-next-20170308-xc2-dirty
 setenv uImage uImage-${version}
 setenv fdtbin meson-gxbb-odroidc2-${version}.dtb
 
@@ -224,7 +240,7 @@ setenv uimage_addr_r 0x01080000
 setenv fdtbin_addr_r 0x01000000
 
 # You might need to use root=/dev/mmcblk0p2 below, try booing and see if the current one works.
-setenv bootargs "console=ttyAML0,115200 root=/dev/mmcblk1p2 rootwait ro fsck.fix=yes net.ifnames=0 oops=panic panic_on_warn=1 systemd.show_status=no"
+setenv bootargs "console=ttyAML0,115200 root=/dev/mmcblk1p2 rootwait ro fsck.fix=yes net.ifnames=0 oops=panic panic_on_warn=1 panic=86400 systemd.show_status=no"
 
 fatload mmc 0:1 ${fdtbin_addr_r} ${fdtbin}
 fatload mmc 0:1 ${uimage_addr_r} ${uImage}
@@ -244,15 +260,6 @@ It makes sense to ensure that you still can ssh into Odroid.
 
 ## Syzkaller
 
-This part is still a work-in-progress.
-
-```
-ssh
-vim /etc/sysctl.conf
-kernel.printk = 7 4 1 3
-sysctl -p
-echo Some message > /dev/kmsg
-```
 
 ```
 mkdir ssh
