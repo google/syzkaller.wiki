@@ -50,7 +50,7 @@ Some message
 
 1. Connect USB Ethernet adapter to the host machine.
 2. Use Ethernet cable to connect Odroid and the host adapter.
-3. Use minicom (login: `odroid`, password `odroid`) to modify `/etc/network/interfaces` on Odroid:
+3. Use minicom to modify `/etc/network/interfaces` on Odroid:
 
     ```
     auto eth0
