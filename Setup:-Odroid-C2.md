@@ -68,7 +68,7 @@ If you decide to use a different setup, you will need to update Odroid-related c
 ### Setup USB hub
 
 To perform a hard reset of the Odroid board by turning off power I used a D-Link DUB H7 USB hub (**silver** edition, not the black one).
-This hub has support for a feature called [Per Port Power Switching](http://www.gniibe.org/development/ac-power-control-by-USB-hub/index.html), which allows to remotely (via USB connection to the host machine) turn off power on a selected port on the hub.
+This hub has support for a feature called [Per Port Power Switching](http://www.gniibe.org/development/ac-power-control-by-USB-hub/index.html), which allows to turn off power on a selected port on the hub remotely (via USB connection to the host machine) .
 
 [To be able to open the hub device entry](http://www.janosgyerik.com/adding-udev-rules-for-usb-debugging-android-devices/) under `/dev/` without being root, add the following file to `/etc/udev/rules.d/` on the host machine:
 ``` bash
