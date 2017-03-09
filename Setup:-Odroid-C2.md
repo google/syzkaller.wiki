@@ -57,7 +57,7 @@ If you decide to use a different setup, you will need to update Odroid-related c
 
 6. You should now be able to ssh to Odroid (login: `root`, password `odroid`):
 
-    ```
+    ``` bash
     $ ssh root@172.16.0.31
     root@172.16.0.31's password: 
     ...
@@ -71,7 +71,7 @@ To perform a hard reset of the Odroid board by turning off power I used a D-Link
 This hub has support for a feature called [Per Port Power Switching](http://www.gniibe.org/development/ac-power-control-by-USB-hub/index.html), which allows to remotely (via USB connection to the host machine) turn off power on a selected port on the hub.
 
 [To be able to open the hub device entry](http://www.janosgyerik.com/adding-udev-rules-for-usb-debugging-android-devices/) under `/dev/` without being root, add the following file to `/etc/udev/rules.d/`:
-```
+``` bash
 $ cat /etc/udev/rules.d/10-local.rules 
 SUBSYSTEM=="usb", ATTR{idVendor}=="2001", ATTR{idProduct}=="f103", MODE="0664", GROUP="plugdev"
 ```
@@ -79,7 +79,7 @@ SUBSYSTEM=="usb", ATTR{idVendor}=="2001", ATTR{idProduct}=="f103", MODE="0664", 
 `idVendor` and `idProduct` should correspond to the hub vendor and product id (can be seen via `lsusb`).
 Don't forget to replug the hub after you add the file.
 
-```
+``` bash
 $ lsusb 
 ...
 Bus 003 Device 026: ID 2001:f103 D-Link Corp. DUB-H7 7-port USB 2.0 hub
@@ -87,19 +87,20 @@ Bus 003 Device 026: ID 2001:f103 D-Link Corp. DUB-H7 7-port USB 2.0 hub
 ```
 
 Install `libusb`:
-```
+``` bash
 sudo apt-get install libusb-dev libusb-1.0-0-dev
 ```
 
 Now plug in the hub and try to switch power on some of it's ports.
-For that you can use the [hub-ctrl.c](https://github.com/codazoda/hub-ctrl.c) program by Niibe Yutaka or it's [Go analog](https://gist.github.com/xairy/37264952ff35da6e7dcf51ef486368e5) that I wrote.
-
-```
+For that you can use the [hub-ctrl.c](https://github.com/codazoda/hub-ctrl.c) tool by Niibe Yutaka or it's [ simplifiedGo analog](https://gist.github.com/xairy/37264952ff35da6e7dcf51ef486368e5) that I wrote:
+``` bash
 $ go run hub.go -bus=3 -device=26 -port=6 -power=0
 Power turned off on port 6
 $ go run hub.go -bus=3 -device=26 -port=6 -power=1
 Power turned on on port 6
 ```
+
+Note, that the DUB-H7 hub has a weird port numbering: `5, 6, 1, 2, 7, 3, 4` from left to right.
 
 ## Cross-compiler
 
