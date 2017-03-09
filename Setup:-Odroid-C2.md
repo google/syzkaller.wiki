@@ -109,7 +109,7 @@ sudo apt-get install libusb-dev libusb-1.0-0-dev
 ```
 
 Now plug in the hub and try to switch power on some of it's ports.
-For that you can use the [hub-ctrl.c](https://github.com/codazoda/hub-ctrl.c) tool by Niibe Yutaka or it's [ simplified Go analog](https://gist.github.com/xairy/37264952ff35da6e7dcf51ef486368e5) that I wrote:
+For that you can use the [hub-ctrl.c](https://github.com/codazoda/hub-ctrl.c) tool by Niibe Yutaka or it's [ simplified Go analog](https://gist.github.com/xairy/37264952ff35da6e7dcf51ef486368e5):
 ``` bash
 $ go run hub.go -bus=3 -device=26 -port=6 -power=0
 Power turned off on port 6
@@ -119,7 +119,7 @@ Power turned on on port 6
 
 Note, that the DUB-H7 hub has a weird port numbering: `5, 6, 1, 2, 7, 3, 4` from left to right.
 
-Connect the Odroid board with a power plug to one of the USB hub ports and make sure you can forcefully reboot it by turning the power off and back on on this port.
+Connect the Odroid board with a power plug to one of the USB hub ports and make sure you can forcefully reboot the Odroid by turning the power off and back on on this port.
 
 ## Cross-compiler
 
