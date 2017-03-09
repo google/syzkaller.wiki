@@ -4,15 +4,12 @@ These are the instructions on how to fuzz the kernel on an [Odroid C2](http://ww
 
 ### Required hardware
 
-Your hardware setup should satisfy the following requirements:
-1. Host machine should be able to read Odroid kernel logs.
+Your hardware setup must satisfy the following requirements:
+1. Host machine should be able to read Odroid the kernel log.
 2. Host machine should be able to ssh to the Odroid board.
 3. Host machine should be able to forcefully reboot the Odroid.
 
-Below I described one the particular setup that I used.
-If you do use different setup, you will need to update syzkaller manager implementation (TODO: add link).
-
-List of hardware:
+The particular setup described below requires the following hardware:
 
 1. [Odroid C2 board](http://www.hardkernel.com/main/products/prdt_info.php)
 2. SD card (8 GB should be enough)
@@ -21,7 +18,9 @@ List of hardware:
 5. USB Ethernet adapter (like [this one](https://www.amazon.de/Apple-MC704LL-A-USB-Ethernet-Adapter/dp/B00W7W9FK0/ref=dp_ob_title_ce))
 6. Ethernet cable
 7. USB hub with [Per Port Power Switching support](http://www.gniibe.org/development/ac-power-control-by-USB-hub/index.html) (like D-Link DUB H7, **Silver** edition).
+8. [USB-DC Plug Cable](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G141637559827)
 
+If you decide to use a different setup, you will need to update Odroid-related code in syzkaller manager (TODO: add link).
 
 ### Setup Odroid
 
@@ -31,9 +30,9 @@ List of hardware:
 
 ### Setup network
 
-1. Connect USB Ethernet adapter to the host machine
+1. Connect USB Ethernet adapter to the host machine.
 2. Use Ethernet cable to connect Odroid and the host adapter.
-3. Use minicom (login: `odroid`, password `odroid`) to modify `/etc/network/interfaces` on Odroid:
+3. Use minicom (login: `root`, password `odroid`) to modify `/etc/network/interfaces` on Odroid:
 
     ```
     auto eth0
@@ -45,7 +44,7 @@ List of hardware:
 
 4. Reboot Odroid.
 
-5. Setup the new interface on the host machine (though Network Manager or via `/etc/network/interfaces`):
+5. Setup the interface on the host machine (though Network Manager or via `/etc/network/interfaces`):
 
     ```
     auto eth1
@@ -55,16 +54,51 @@ List of hardware:
     	netmask 255.255.255.0
     ```
 
-6. You should now be able to ssh to Odroid (login: `odroid`, password `odroid`):
+6. You should now be able to ssh to Odroid (login: `root`, password `odroid`):
 
     ```
-    $ ssh odroid@172.16.0.31
-    odroid@172.16.0.31's password: 
-    Welcome to Ubuntu 16.04.1 LTS (GNU/Linux 4.9.0-rc6-xc2-00056-g08372dd4b91d-dirty aarch64)
+    $ ssh root@172.16.0.31
+    root@172.16.0.31's password: 
     ...
     Last login: Thu Feb 11 11:30:51 2016
-    odroid@odroid64:~$
+    root@odroid64:~#
     ```
+
+### Hub
+
+To perform a hard reset of the Odroid board by turning off power I used a D-Link DUB H7 USB hub (**Silver** edition, not the black one).
+This hub has support for a feature called [Per Port Power Switching](http://www.gniibe.org/development/ac-power-control-by-USB-hub/index.html), which allows to remotely (via USB connection to the host machine) turn off power on a selected port on the hub.
+
+[To be able to open the hub device entry](http://www.janosgyerik.com/adding-udev-rules-for-usb-debugging-android-devices/) under `/dev/` without being root, add the following file to `/etc/udev/rules.d/`:
+```
+$ cat /etc/udev/rules.d/10-local.rules 
+SUBSYSTEM=="usb", ATTR{idVendor}=="2001", ATTR{idProduct}=="f103", MODE="0664", GROUP="plugdev"
+```
+
+`idVendor` and `idProduct` should correspond to the hub vendor and product id (can be seen via `lsusb`).
+Don't forget to replug the hub after you add the file.
+
+```
+$ lsusb 
+...
+Bus 003 Device 026: ID 2001:f103 D-Link Corp. DUB-H7 7-port USB 2.0 hub
+...
+```
+
+Install `libusb`:
+```
+sudo apt-get install libusb-dev libusb-1.0-0-dev
+```
+
+Now plug in the hub and try to switch power on some of it's ports.
+For that you can use the [hub-ctrl.c](https://github.com/codazoda/hub-ctrl.c) program by Niibe Yutaka or it's [Go analog](https://gist.github.com/xairy/37264952ff35da6e7dcf51ef486368e5) that I wrote.
+
+```
+$ go run hub.go -bus=3 -device=26 -port=6 -power=0
+Power turned off on port 6
+$ go run hub.go -bus=3 -device=26 -port=6 -power=1
+Power turned on on port 6
+```
 
 ## Cross-compiler
 
@@ -227,28 +261,9 @@ scp ./ssh/id_rsa.pub root@172.16.0.31:/root/.ssh/authorized_keys
 ssh -i ./ssh/id_rsa root@172.16.0.31
 ```
 
-```
-ssh -i ./ssh/id_rsa root@172.16.0.31 "mkdir /data/"
-```
 
 ```
 GOARCH=arm64 go build -o bin/syz-fuzzer ./syz-fuzzer
 GOARCH=arm64 go build -o bin/syz-execprog ./tools/syz-execprog
 $PREFIX/bin/aarch64-linux-gcc executor/executor.cc -O1 -g -Wall -static -o bin/syz-executor -lpthread
 ```
-
-```
-sudo apt-get install libusb-1.0-0-dev
-
-```
-https://gist.github.com/xairy/37264952ff35da6e7dcf51ef486368e5
-
-
-http://www.janosgyerik.com/adding-udev-rules-for-usb-debugging-android-devices/
-```
-$ cat /etc/udev/rules.d/10-local.rules 
-SUBSYSTEM=="usb", ATTR{idVendor}=="2001", ATTR{idProduct}=="f103", MODE="0664", GROUP="plugdev"
-```
-replug!
-
-http://xmodulo.com/automatic-filesystem-checks-repair-linux.html
