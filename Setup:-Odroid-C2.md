@@ -18,7 +18,7 @@ The particular setup described below requires the following hardware:
 4. [USB-UART cable](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G134111883934)
 5. USB Ethernet adapter (like [this one](https://www.amazon.de/Apple-MC704LL-A-USB-Ethernet-Adapter/dp/B00W7W9FK0/ref=dp_ob_title_ce))
 6. Ethernet cable
-7. USB hub with [Per Port Power Switching support](http://www.gniibe.org/development/ac-power-control-by-USB-hub/index.html) (like D-Link DUB H7, **Silver** edition).
+7. USB hub with [Per Port Power Switching support](http://www.gniibe.org/development/ac-power-control-by-USB-hub/index.html) (like D-Link DUB H7, **silver** edition).
 8. [USB-DC Plug Cable](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G141637559827)
 
 If you decide to use a different setup, you will need to update Odroid-related code in syzkaller manager (TODO: add link).
@@ -67,7 +67,7 @@ If you decide to use a different setup, you will need to update Odroid-related c
 
 ### Setup USB hub
 
-To perform a hard reset of the Odroid board by turning off power I used a D-Link DUB H7 USB hub (**Silver** edition, not the black one).
+To perform a hard reset of the Odroid board by turning off power I used a D-Link DUB H7 USB hub (**silver** edition, not the black one).
 This hub has support for a feature called [Per Port Power Switching](http://www.gniibe.org/development/ac-power-control-by-USB-hub/index.html), which allows to remotely (via USB connection to the host machine) turn off power on a selected port on the hub.
 
 [To be able to open the hub device entry](http://www.janosgyerik.com/adding-udev-rules-for-usb-debugging-android-devices/) under `/dev/` without being root, add the following file to `/etc/udev/rules.d/`:
