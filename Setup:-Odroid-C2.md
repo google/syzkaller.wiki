@@ -6,7 +6,7 @@ These are the instructions on how to fuzz the kernel on an [Odroid C2](http://ww
 
 Your hardware setup must satisfy the following requirements:
 
-1. Host machine should be able to read Odroid the kernel log.
+1. Host machine should be able to read the Odroid kernel log.
 2. Host machine should be able to ssh to the Odroid board.
 3. Host machine should be able to forcefully reboot the Odroid.
 
