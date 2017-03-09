@@ -259,7 +259,7 @@ umount $MOUNT_PATH/rootfs
 
 Now plug the SD card into the Odroid board and boot.
 The new kernel should now be used.
-It makes sense to ensure that you still can ssh into Odroid.
+It makes sense to ensure that you still can ssh to Odroid.
 
 ## Syzkaller
 
