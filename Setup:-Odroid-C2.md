@@ -119,6 +119,8 @@ Power turned on on port 6
 
 Note, that the DUB-H7 hub has a weird port numbering: `5, 6, 1, 2, 7, 3, 4` from left to right.
 
+Connect the Odroid board with a power plug to one of the USB hub ports and make sure you can forcefully reboot it by turning the power off and back on on this port.
+
 ## Cross-compiler
 
 You need to compile full GCC cross-compiler tool-chain for aarch64 as described [here](http://preshing.com/20141119/how-to-build-a-gcc-cross-compiler/) (including the standard libraries).
@@ -261,19 +263,53 @@ It makes sense to ensure that you still can ssh into Odroid.
 
 ## Syzkaller
 
-
-```
+Generate ssh key and copy it to Odroid:
+``` bash
 mkdir ssh
 ssh-keygen -f ssh/id_rsa -t rsa -N ''
-# root password is odroid
 ssh root@172.16.0.31 "mkdir /root/.ssh/"
 scp ./ssh/id_rsa.pub root@172.16.0.31:/root/.ssh/authorized_keys
+```
+
+Now make sure you can ssh with the key:
+``` bash
 ssh -i ./ssh/id_rsa root@172.16.0.31
 ```
 
+Build syzkaller on you host machine.
 
-```
+Cross compile `syz-fuzzer`, `syz-execprog` and `syz-executor` binaries for arm64:
+``` bash
 GOARCH=arm64 go build -o bin/syz-fuzzer ./syz-fuzzer
 GOARCH=arm64 go build -o bin/syz-execprog ./tools/syz-execprog
 $PREFIX/bin/aarch64-linux-gcc executor/executor.cc -O1 -g -Wall -static -o bin/syz-executor -lpthread
+```
+
+Use the following config:
+```
+{
+	"http": "127.0.0.1:56741",
+	"workdir": "/syzkaller/workdir",
+	"vmlinux": "/linux-next/vmlinux",
+	"sshkey": "/odroid/ssh/id_rsa",
+	"syzkaller": "/go/src/github.com/google/syzkaller",
+	"rpc": "172.16.0.30:0",
+	"type": "odroid",
+	"count": 1,
+	"procs": 8,
+	"sandbox": "namespace",
+	"odroid_host_addr": "172.16.0.30",
+	"odroid_slave_addr": "172.16.0.31",
+	"odroid_hub_bus": 3,
+	"odroid_hub_device": 26,
+	"odroid_hub_port": 5,
+	"reproduce": false
+}
+```
+
+Don't forget to update `workdir` (path to the workdir), `vmlinux` (path to the `vmlinux` binary), `sshkey` (path to the generate ssh private key), `odroid_hub_bus` (number of the bus to which USB hub is connected, view with `lsusb`), `odroid_hub_device` (device number for the USB hub, view with `lsusb`) and `odroid_hub_port` (number of USB hub port to which Odroid power plug is connected).
+
+Now start syzkaller:
+``` bash
+./bin/syz-manager -config=odroid.cfg -v=1
 ```
