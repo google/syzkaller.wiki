@@ -28,7 +28,7 @@ If you decide to use a different setup, you will need to update Odroid-related c
 1. Download and flash [Ubuntu image](http://odroid.com/dokuwiki/doku.php?id=en:c2_release_linux_ubuntu) onto SD card as described [here](http://odroid.com/dokuwiki/doku.php?id=en:odroid_flashing_tools).
 2. Connect USB-UART cable and install minicom as described [here](http://odroid.com/dokuwiki/doku.php?id=en:usb_uart_kit).
 3. Connect power plug, Odroid will start booting, make sure you see bootloader and kernel logs in minicom.
-4. Make sure you can login through minicom as user: `odroid` with password `odroid`. This user is a sudoer.
+4. Make sure you can login through minicom as user `odroid` with password `odroid`. This user is a sudoer.
 
 When `systemd` starts Odroid stops sending kernel logs to UART.
 To fix this login to the Odroid board and add `kernel.printk = 7 4 1 3` line to `/etc/sysctl.conf` and then do `sysctl -p`:
