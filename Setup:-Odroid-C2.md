@@ -276,7 +276,13 @@ Now make sure you can ssh with the key:
 ssh -i ./ssh/id_rsa root@172.16.0.31
 ```
 
-Build syzkaller on you host machine.
+Build syzkaller on you host machine as you do usually.
+
+Build `syz-manager` and `syz-repro` with `odroid` build tag:
+``` bash
+go build -tags odroid -o ./bin/syz-manager ./syz-manager
+go build -tags odroid -o ./bin/syz-repro ./tools/syz-repro
+```
 
 Cross compile `syz-fuzzer`, `syz-execprog` and `syz-executor` binaries for arm64:
 ``` bash
