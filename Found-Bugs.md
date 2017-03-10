@@ -1,5 +1,6 @@
 _newer first_
 
+* [kvm/arm64: use-after-free in kvm_unmap_hva_handler/unmap_stage2_pmds](https://groups.google.com/forum/#!topic/syzkaller/Hk9R17J-2tA)
 * [local privilege escalation flaw in n_hdlc](http://www.openwall.com/lists/oss-security/2017/03/07/6) CVE-2017-2636
 * [netlink: GPF in netlink_unicast](https://groups.google.com/d/msg/syzkaller/AN-WbVHU0hw/iMmJEUSbEAAJ)
 * [perf: use-after-free in perf_release](https://groups.google.com/d/msg/syzkaller/_P-SyZtwVXk/RhO-VB2YEAAJ)
