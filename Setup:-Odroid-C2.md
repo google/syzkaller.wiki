@@ -300,6 +300,7 @@ Use the following config:
 	"sandbox": "namespace",
 	"odroid_host_addr": "172.16.0.30",
 	"odroid_slave_addr": "172.16.0.31",
+	"odroid_console": "/dev/ttyUSB0",
 	"odroid_hub_bus": 3,
 	"odroid_hub_device": 26,
 	"odroid_hub_port": 5,
@@ -307,7 +308,7 @@ Use the following config:
 }
 ```
 
-Don't forget to update `workdir` (path to the workdir), `vmlinux` (path to the `vmlinux` binary), `sshkey` (path to the generate ssh private key), `odroid_hub_bus` (number of the bus to which USB hub is connected, view with `lsusb`), `odroid_hub_device` (device number for the USB hub, view with `lsusb`) and `odroid_hub_port` (number of USB hub port to which Odroid power plug is connected).
+Don't forget to update `workdir` (path to the workdir), `vmlinux` (path to the `vmlinux` binary), `sshkey` (path to the generate ssh private key), `odroid_console` (serial device you used in `minicom`), `odroid_hub_bus` (number of the bus to which USB hub is connected, view with `lsusb`), `odroid_hub_device` (device number for the USB hub, view with `lsusb`) and `odroid_hub_port` (number of USB hub port to which Odroid power plug is connected).
 
 Now start syzkaller:
 ``` bash
