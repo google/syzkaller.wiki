@@ -58,9 +58,9 @@ To install perf:
 ``` bash
 cp -r $KERNEL wheezy/tmp/
 sudo chroot wheezy /bin/bash -c "apt-get install -y flex bison python-dev libelf-dev libunwind7-dev libaudit-dev libslang2-dev libperl-dev binutils-dev liblzma-dev libnuma-dev"
-sudo chroot wheezy /bin/bash -c "cd /tmp/ktsan/tools/perf/; make"
-sudo chroot wheezy /bin/bash -c "cp /tmp/ktsan/tools/perf/perf /usr/bin/"
-rm -r wheezy/tmp/ktsan
+sudo chroot wheezy /bin/bash -c "cd /tmp/linux/tools/perf/; make"
+sudo chroot wheezy /bin/bash -c "cp /tmp/linux/tools/perf/perf /usr/bin/"
+rm -r wheezy/tmp/linux
 ```
 
 ## QEMU
@@ -94,14 +94,6 @@ To kill QEMU instance:
 kill $(cat vm.pid)
 ```
 
-## Go
+## Go & syzkaller
 
-```
-sudo add-apt-repository ppa:ubuntu-lxc/lxd-stable
-sudo apt-get update
-sudo apt-get install golang
-```
-
-## Syzkaller
-
-TODO
+https://github.com/google/syzkaller#syzkaller
