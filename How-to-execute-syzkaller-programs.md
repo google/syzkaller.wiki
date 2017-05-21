@@ -9,7 +9,7 @@ $ export GOPATH=$HOME/gopath
 
 2. Download syzkaller sources:
 ```
-$ go get github.com/google/syzkaller/...
+$ go get -u -d github.com/google/syzkaller/...
 ```
 
 3. Build necessary syzkaller binaries:
