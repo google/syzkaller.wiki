@@ -2,11 +2,35 @@ These are the instructions on how to fuzz the x86_64 kernel in a QEMU with Ubunt
 
 ## GCC
 
+Checkout GCC:
 ``` bash
 svn checkout svn://gcc.gnu.org/svn/gcc/trunk $GCC
 cd $GCC
-svn ls -v ^/tags | grep gcc_6_1_0_release
-svn up -r 235474
+svn ls -v ^/tags | grep gcc_7_1_0_release
+svn up -r 247494
+```
+
+Apply [this patch](https://patchwork.ozlabs.org/patch/757421/):
+``` c
+diff --git a/gcc/tree.h b/gcc/tree.h
+index 3bca90a..fdaa7af 100644
+--- a/gcc/tree.h
++++ b/gcc/tree.h
+@@ -897,8 +897,8 @@  extern void omp_clause_range_check_failed (const_tree, const char *, int,
+ /* If this is true, we should insert a __cilk_detach call just before
+    this function call.  */
+ #define EXPR_CILK_SPAWN(NODE) \
+-  (tree_check2 (NODE, __FILE__, __LINE__, __FUNCTION__, \
+-                CALL_EXPR, AGGR_INIT_EXPR)->base.u.bits.unsigned_flag)
++  (TREE_CHECK2 (NODE, CALL_EXPR, \
++                AGGR_INIT_EXPR)->base.u.bits.unsigned_flag)
+ 
+ /* In a RESULT_DECL, PARM_DECL and VAR_DECL, means that it is
+    passed by invisible reference (and the TREE_TYPE is a pointer to the true
+```
+
+Build GCC:
+``` bash
 mkdir build
 mkdir install
 cd build/
