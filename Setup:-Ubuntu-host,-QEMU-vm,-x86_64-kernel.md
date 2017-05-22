@@ -94,6 +94,50 @@ To kill QEMU instance:
 kill $(cat vm.pid)
 ```
 
-## Go & syzkaller
+## Go
 
-https://github.com/google/syzkaller#syzkaller
+Install `go`:
+``` bash
+wget https://storage.googleapis.com/golang/go1.8.1.linux-amd64.tar.gz
+tar -xf go1.8.1.linux-amd64.tar.gz
+mv go goroot
+export GOROOT=`pwd`/goroot
+export PATH=$PATH:$GOROOT/bin
+mkdir gopath
+export GOPATH=`pwd`/gopath
+```
+
+## syzkaller
+
+Get and build syzkaller:
+``` bash
+go get -u -d github.com/google/syzkaller/...
+cd gopath/src/github.com/google/syzkaller/
+mkdir workdir
+make all all-tools
+```
+
+Create manager config like this:
+```
+{
+	"http": "127.0.0.1:56741",
+	"workdir": "/gopath/src/github.com/google/syzkaller/workdir",
+	"kernel": "/linux/arch/x86/boot/bzImage",
+	"vmlinux": "/linux/upstream/vmlinux",
+	"image": "/image/wheezy.img",
+	"sshkey": "/image/ssh/id_rsa",
+	"syzkaller": "/gopath/src/github.com/google/syzkaller",
+	"type": "qemu",
+	"count": 4,
+	"procs": 8,
+	"cpu": 2,
+	"mem": 2048
+}
+```
+
+Run syzkaller manager:
+``` bash
+./bin/syz-manager -config=my.cfg
+```
+
+Now syzkaller should be running, you can check manager status with your web browser at `127.0.0.1:56741`.
