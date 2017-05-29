@@ -1,5 +1,7 @@
 List of recommended kernel configs for `syzkaller`:
 
+## Syzkaller features
+
 For code coverage collection:
 ```
 CONFIG_KCOV=y
@@ -22,6 +24,13 @@ CONFIG_PID_NS=y
 CONFIG_NET_NS=y
 ```
 
+Disable the following configs:
+```
+# CONFIG_RANDOMIZE_BASE is not set
+```
+
+## Bug detection configs
+
 `KASAN` for use-after-free and out-of-bounds detection:
 ```
 CONFIG_KASAN=y
@@ -35,11 +44,6 @@ CONFIG_PROVE_LOCKING=y
 CONFIG_DEBUG_ATOMIC_SLEEP=y
 CONFIG_PROVE_RCU=y
 CONFIG_DEBUG_VM=y
-```
-
-Disable the following configs:
-```
-# CONFIG_RANDOMIZE_BASE is not set
 ```
 
 Increase RCU stall timeout to reduce false positive rate:
