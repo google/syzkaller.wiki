@@ -2,7 +2,7 @@ List of recommended kernel configs for `syzkaller`:
 
 ## Syzkaller features
 
-For code coverage collection:
+To enable coverage collection, which is extremely important for effective fuzzing:
 ```
 CONFIG_KCOV=y
 CONFIG_KCOV_INSTRUMENT_ALL=y
