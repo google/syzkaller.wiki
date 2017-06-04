@@ -297,26 +297,34 @@ Use the following config:
 	"http": "127.0.0.1:56741",
 	"workdir": "/syzkaller/workdir",
 	"vmlinux": "/linux-next/vmlinux",
-	"sshkey": "/odroid/ssh/id_rsa",
 	"syzkaller": "/go/src/github.com/google/syzkaller",
 	"rpc": "172.16.0.30:0",
-	"type": "odroid",
-	"count": 1,
-	"procs": 8,
 	"sandbox": "namespace",
-	"odroid_host_addr": "172.16.0.30",
-	"odroid_slave_addr": "172.16.0.31",
-	"odroid_console": "/dev/ttyUSB0",
-	"odroid_hub_bus": 3,
-	"odroid_hub_device": 26,
-	"odroid_hub_port": 5,
-	"reproduce": false
+	"reproduce": false,
+	"procs": 8,
+	"type": "odroid",
+	"vm": {
+		"sshkey": "/odroid/ssh/id_rsa",
+		"host_addr": "172.16.0.30",
+		"slave_addr": "172.16.0.31",
+		"console": "/dev/ttyUSB0",
+		"hub_bus": 3,
+		"hub_device": 26,
+		"hub_port": 5
+	}
 }
 ```
 
-Don't forget to update `workdir` (path to the workdir), `vmlinux` (path to the `vmlinux` binary), `sshkey` (path to the generated ssh private key), `odroid_console` (serial device you used in `minicom`), `odroid_hub_bus` (number of the bus to which USB hub is connected, view with `lsusb`), `odroid_hub_device` (device number for the USB hub, view with `lsusb`) and `odroid_hub_port` (number of the USB hub port to which Odroid power plug is connected).
+Don't forget to update:
+ - `workdir` (path to the workdir)
+ - `vmlinux` (path to the `vmlinux` binary)
+ - `vm.sshkey` (path to the generated ssh private key)
+ - `vm.console` (serial device you used in `minicom`)
+ - `vm.hub_bus` (number of the bus to which USB hub is connected, view with `lsusb`)
+ - `vm.hub_device` (device number for the USB hub, view with `lsusb`)
+ - `vm.hub_port` (number of the USB hub port to which Odroid power plug is connected)
 
 Now start syzkaller:
 ``` bash
-./bin/syz-manager -config=odroid.cfg -v=1
+./bin/syz-manager -config=odroid.cfg
 ```
