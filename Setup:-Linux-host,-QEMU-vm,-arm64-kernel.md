@@ -108,26 +108,30 @@ Reboot the machine, and ensure that you can ssh from host to guest as.
 # Build syzkaller
 Instructions can be found [here](https://github.com/google/syzkaller/blob/master/README.md).
 
-# Modify your config file and start off Syzkaller
+# Modify your config file and start off syzkaller
 A sample config file that exercises the required options are shown below. Modify according to your needs.
 
-    {
+```
+{
     "name": "QEMU-aarch64",
     "http": ":56700",
     "workdir": "/path/to/a/dir/to/store/syzkaller/corpus”,
     "vmlinux": “/path/to/vmlinux",
     "syzkaller": "/path/to/syzkaller/arm64/",
     "image": "/path/to/rootfs.ext3",
-    "kernel": “/path/to/Image",
-    "sshkey": "/path/to/ida_rsa",
-    "type": "qemu",
-    "count": 1,
     "procs": 8,
-    "cpu": 2,
-    "mem": 2048,
-    "bin": "/path/to/qemu-system-aarch64",
-    "bin_args": "-machine virt -cpu cortex-a57",
-    "cmdline": "console=ttyAMA0 root=/dev/vda"
+    "type": "qemu",
+    "vm": {
+        "count": 1,
+        "qemu": "/path/to/qemu-system-aarch64",
+        "qemu_args": "-machine virt -cpu cortex-a57",
+        "cmdline": "console=ttyAMA0 root=/dev/vda",
+        "kernel": “/path/to/Image",
+        "sshkey": "/path/to/ida_rsa",
+        "cpu": 2,
+        "mem": 2048
     }
+}
+```
 
-At this point, you should be able to visit localhost:56700 and view the results of the fuzzing.
+At this point, you should be able to visit `localhost:56700` and view the results of the fuzzing.
