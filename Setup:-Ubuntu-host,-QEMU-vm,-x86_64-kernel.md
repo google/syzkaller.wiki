@@ -146,16 +146,18 @@ Create manager config like this:
 {
 	"http": "127.0.0.1:56741",
 	"workdir": "/gopath/src/github.com/google/syzkaller/workdir",
-	"kernel": "/linux/arch/x86/boot/bzImage",
 	"vmlinux": "/linux/upstream/vmlinux",
 	"image": "/image/wheezy.img",
-	"sshkey": "/image/ssh/id_rsa",
 	"syzkaller": "/gopath/src/github.com/google/syzkaller",
-	"type": "qemu",
-	"count": 4,
 	"procs": 8,
-	"cpu": 2,
-	"mem": 2048
+	"type": "qemu",
+	"vm": {
+		"count": 4,
+		"kernel": "/linux/arch/x86/boot/bzImage",
+		"sshkey": "/image/ssh/id_rsa",
+		"cpu": 2,
+		"mem": 2048
+	}
 }
 ```
 
