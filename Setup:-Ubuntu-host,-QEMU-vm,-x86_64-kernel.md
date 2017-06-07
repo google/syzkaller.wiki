@@ -137,7 +137,7 @@ Install `QEMU`:
 sudo apt-get install kvm qemu-kvm
 ```
 
-Make sure the kernel boots:
+Make sure the kernel boots and `sshd` starts:
 ``` bash
 qemu-system-x86_64 \
   -kernel $KERNEL/arch/x86/boot/bzImage \
@@ -152,7 +152,26 @@ qemu-system-x86_64 \
   2>&1 | tee vm.log
 ```
 
-After the kernel starts you should be able to ssh to QEMU instance in another terminal:
+```
+early console in setup code
+early console in extract_kernel
+input_data: 0x0000000005d9e276
+input_len: 0x0000000001da5af3
+output: 0x0000000001000000
+output_len: 0x00000000058799f8
+kernel_total_size: 0x0000000006b63000
+
+Decompressing Linux... Parsing ELF... done.
+Booting the kernel.
+[    0.000000] Linux version 4.12.0-rc3+ ...
+[    0.000000] Command line: console=ttyS0 root=/dev/sda debug earlyprintk=serial
+...
+[ ok ] Starting enhanced syslogd: rsyslogd.
+[ ok ] Starting periodic command scheduler: cron.
+[ ok ] Starting OpenBSD Secure Shell server: sshd.
+```
+
+After that you should be able to ssh to QEMU instance in another terminal:
 ``` bash
 ssh -i $IMAGE/ssh/id_rsa -p 10021 -o "StrictHostKeyChecking no" root@localhost
 ```
