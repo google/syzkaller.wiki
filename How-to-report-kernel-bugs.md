@@ -4,4 +4,7 @@ Please report found bugs to the Linux kernel maintainers.
 To find out the list of maintainers responsible for a particular kernel subsystem, use the [get_maintainer.pl](https://github.com/torvalds/linux/blob/master/scripts/get_maintainer.pl) script: `./scripts/get_maintainer.pl guilty_file.c`.
 Please also add `syzkaller@googlegroups.com` to the CC list.
 
+If the bug is reproducible include the reproducer (C source if possible, otherwise a syzkaller program) and `.config` use used for your kernel.
+Make sure to also mention the exact kernel branch and revision.
+
 If you believe that a found bug poses potential security threat, consider reporting it directly to `security@kernel.org`.
