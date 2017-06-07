@@ -1,9 +1,9 @@
 This page describes how to execute existing syzkaller programs for the purpose of bug reproduction. This way you can replay a single program or a whole execution log with several programs.
 
-1. Setup Go toolchain (if you don't yet have it, you need version 1.7 or higher):
-Download latest Go distribution from (https://golang.org/dl/). Unpack it to `$HOME/go1.7`.
+1. Setup Go toolchain (if you don't yet have it, you need version 1.8 or higher):
+Download latest Go distribution from (https://golang.org/dl/). Unpack it to `$HOME/go1.8`.
 ``` bash
-$ export GOROOT=$HOME/go1.7
+$ export GOROOT=$HOME/go1.8
 $ export GOPATH=$HOME/gopath
 ```
 
