@@ -201,7 +201,7 @@ Get and build syzkaller:
 go get -u -d github.com/google/syzkaller/...
 cd gopath/src/github.com/google/syzkaller/
 mkdir workdir
-make all all-tools
+make
 ```
 
 Create manager config like this:
