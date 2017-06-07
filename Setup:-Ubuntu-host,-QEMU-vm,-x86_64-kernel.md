@@ -137,7 +137,7 @@ Install `QEMU`:
 sudo apt-get install kvm qemu-kvm
 ```
 
-Make sure the kernel starts booting:
+Make sure the kernel boots:
 ``` bash
 qemu-system-x86_64 \
   -kernel $KERNEL/arch/x86/boot/bzImage \
