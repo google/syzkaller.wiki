@@ -44,7 +44,7 @@ make -j64
 make install
 ```
 
-Now we should have GCC binaries in `$GCC/install/bin/`:
+Now you should have GCC binaries in `$GCC/install/bin/`:
 ``` bash
 $ ls $GCC/install/bin/
 c++  gcc-ar      gcov-tool                x86_64-pc-linux-gnu-gcc-7.0.0
@@ -88,7 +88,7 @@ Build the kernel with previously built GCC:
 make CC='$GCC/install/bin/gcc' -j64
 ```
 
-Now we should have `vmlinux` (kernel binary) and `bzImage` (packed kernel image):
+Now you should have `vmlinux` (kernel binary) and `bzImage` (packed kernel image):
 ``` bash
 $ ls $KERNEL/vmlinux
 $KERNEL/vmlinux
