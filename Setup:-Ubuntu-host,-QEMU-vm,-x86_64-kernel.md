@@ -2,7 +2,7 @@ These are the instructions on how to fuzz the x86_64 kernel in a QEMU with Ubunt
 
 ## GCC
 
-Checkout GCC:
+Since syzkaller requires coverage support in GCC, we need to use a recent GCC version. To checkout GCC 7.1.0 sources to `$GCC` dir:
 ``` bash
 svn checkout svn://gcc.gnu.org/svn/gcc/trunk $GCC
 cd $GCC
@@ -10,7 +10,8 @@ svn ls -v ^/tags | grep gcc_7_1_0_release
 svn up -r 247494
 ```
 
-Apply [this patch](https://patchwork.ozlabs.org/patch/757421/):
+Unfortunately there's a typo in `gcc_7_1_0_release`. Apply [this fix]
+(https://patchwork.ozlabs.org/patch/757421/):
 ``` c
 diff --git a/gcc/tree.h b/gcc/tree.h
 index 3bca90a..fdaa7af 100644
@@ -29,33 +30,72 @@ index 3bca90a..fdaa7af 100644
     passed by invisible reference (and the TREE_TYPE is a pointer to the true
 ```
 
+Install GCC prerequisites:
+```
+sudo apt-get install flex bison libc6-dev libc6-dev-i386 linux-libc-dev linux-libc-dev:i386 libgmp3-dev libmpfr-dev libmpc-dev
+```
+
 Build GCC:
 ``` bash
 mkdir build
 mkdir install
 cd build/
-sudo apt-get install flex bison libc6-dev libc6-dev-i386 linux-libc-dev linux-libc-dev:i386 libgmp3-dev libmpfr-dev libmpc-dev
 ../configure --enable-languages=c,c++ --disable-bootstrap --enable-checking=no --with-gnu-as --with-gnu-ld --with-ld=/usr/bin/ld.bfd --disable-multilib --prefix=$GCC/install/
 make -j64
 make install
 ```
 
+Now we should have GCC binaries in `$GCC/install/bin/`:
+``` bash
+$ ls $GCC/install/bin/
+c++  gcc-ar      gcov-tool                x86_64-pc-linux-gnu-gcc-7.0.0
+cpp  gcc-nm      x86_64-pc-linux-gnu-c++  x86_64-pc-linux-gnu-gcc-ar
+g++  gcc-ranlib  x86_64-pc-linux-gnu-g++  x86_64-pc-linux-gnu-gcc-nm
+gcc  gcov        x86_64-pc-linux-gnu-gcc  x86_64-pc-linux-gnu-gcc-ranlib
+```
+
 ## Kernel
 
+Checkout Linux kernel source:
 ``` bash
 git clone https://github.com/torvalds/linux.git $KERNEL
+```
+
+Generate default configs:
+``` bash
 cd $KERNEL
 make defconfig
 make kvmconfig
-# Edit .config to set CONFIG_KCOV=y
-# Edit .config to set CONFIG_DEBUG_INFO=y
-# Edit .config to set CONFIG_KASAN=y
-make oldconfig
-# Select KASAN_INLINE when prompted, leave other options default
-make CC='$GCC/install/bin/gcc' -j64
+```
+
+Now we need to enable some config options required for syzkaller.
+Edit `.config` file manually and enable:
+```
+CONFIG_KCOV=y
+CONFIG_DEBUG_INFO=y
+CONFIG_KASAN=y
+CONFIG_KASAN_INLINE=y
 ```
 
 You might also want to enable some other kernel configs as described [here](https://github.com/google/syzkaller/wiki/Kernel-configs).
+
+Since enabling these options results in more sub options being available, we need to regenerate config. Run this and press enter each time when prompted for some config value to leave it as default:
+``` bash
+make oldconfig
+```
+
+Build the kernel with previously built GCC:
+```
+make CC='$GCC/install/bin/gcc' -j64
+```
+
+Now we should have `vmlinux` (kernel binary) and `bzImage` (packed kernel image):
+``` bash
+$ ls $KERNEL/vmlinux
+$KERNEL/vmlinux
+$ ls $KERNEL/arch/x86/boot/bzImage 
+$KERNEL/arch/x86/boot/bzImage
+```
 
 ## Image
 
@@ -65,11 +105,15 @@ sudo apt-get install debootstrap
 ```
 
 Use [this script](https://github.com/google/syzkaller/blob/master/tools/create-image.sh) to create a minimal Debian-wheezy Linux image.
-If you need additional packages or tools modify the script according to your needs.
+The result should be `$IMAGE/wheezy.img` disk image.
+
+Sometimes it's useful to have some additional packages and tools available in the VM even though they are not required to run syzkaller.
+The instructions to install some useful tools are below.
+They should obviously be executed before packing the `.img` file.
 
 To install other packages (not required to run syzkaller):
 ``` bash
-sudo chroot wheezy /bin/bash -c "apt-get install -y curl tar time strace gcc make sysbench git vim screen usbutils"
+sudo chroot wheezy /bin/bash -c "apt-get update; apt-get install -y curl tar time strace gcc make sysbench git vim screen usbutils"
 ```
 
 To install Trinity (not required to run syzkaller):
@@ -81,7 +125,7 @@ sudo chroot wheezy /bin/bash -c "cd ~/trinity-1.5 ; ./configure.sh ; make -j16 ;
 To install perf (not required to run syzkaller):
 ``` bash
 cp -r $KERNEL wheezy/tmp/
-sudo chroot wheezy /bin/bash -c "apt-get install -y flex bison python-dev libelf-dev libunwind7-dev libaudit-dev libslang2-dev libperl-dev binutils-dev liblzma-dev libnuma-dev"
+sudo chroot wheezy /bin/bash -c "apt-get update; apt-get install -y flex bison python-dev libelf-dev libunwind7-dev libaudit-dev libslang2-dev libperl-dev binutils-dev liblzma-dev libnuma-dev"
 sudo chroot wheezy /bin/bash -c "cd /tmp/linux/tools/perf/; make"
 sudo chroot wheezy /bin/bash -c "cp /tmp/linux/tools/perf/perf /usr/bin/"
 rm -r wheezy/tmp/linux
@@ -89,38 +133,39 @@ rm -r wheezy/tmp/linux
 
 ## QEMU
 
+Install `QEMU`:
 ``` bash
 sudo apt-get install kvm qemu-kvm
 ```
 
-Test QEMU:
+Make sure the kernel starts booting:
 ``` bash
 qemu-system-x86_64 \
-  -hda $IMAGE/wheezy.img \
-  -m 2G \
-  -smp 2 \
-  -net user,hostfwd=tcp::10021-:22 -net nic \
-  -nographic \
   -kernel $KERNEL/arch/x86/boot/bzImage \
   -append "console=ttyS0 root=/dev/sda debug earlyprintk=serial slub_debug=QUZ"\
+  -hda $IMAGE/wheezy.img \
+  -net user,hostfwd=tcp::10021-:22 -net nic \
   -enable-kvm \
+  -nographic \
+  -m 2G \
+  -smp 2 \
   -pidfile vm.pid \
   2>&1 | tee vm.log
 ```
 
-To ssh to QEMU instance:
+After the kernel starts you should be able to ssh to QEMU instance in another terminal:
 ``` bash
 ssh -i $IMAGE/ssh/id_rsa -p 10021 -o "StrictHostKeyChecking no" root@localhost
 ```
 
-To kill QEMU instance:
+To kill the running QEMU instance:
 ``` bash
 kill $(cat vm.pid)
 ```
 
 ## Go
 
-Install `go`:
+Install Go 1.8.1:
 ``` bash
 wget https://storage.googleapis.com/golang/go1.8.1.linux-amd64.tar.gz
 tar -xf go1.8.1.linux-amd64.tar.gz
