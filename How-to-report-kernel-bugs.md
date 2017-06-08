@@ -7,4 +7,6 @@ Please also add `syzkaller@googlegroups.com` to the CC list.
 If the bug is reproducible, include the reproducer (C source if possible, otherwise a syzkaller program) and `.config` you used for your kernel.
 Make sure to also mention the exact kernel branch and revision.
 
+Many kernel mailing lists reject HTML formatted messages, so use the plain text mode when sending the report.
+
 If you believe that a found bug poses potential security threat, consider reporting it directly to `security@kernel.org`.
