@@ -5,6 +5,7 @@ To find out the list of maintainers responsible for a particular kernel subsyste
 Please also add `syzkaller@googlegroups.com` to the CC list.
 
 If the bug is reproducible, include the reproducer (C source if possible, otherwise a syzkaller program) and `.config` you used for your kernel.
+Bugs without reproducers are way less likely to be triaged and fixed.
 Make sure to also mention the exact kernel branch and revision.
 
 Many kernel mailing lists reject HTML formatted messages, so use the plain text mode when sending the report.
