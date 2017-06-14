@@ -24,3 +24,7 @@ And start it with `$GOPATH/syz-hub -config hub.cfg`. Then add the following addi
 ```
 
 And start managers. Once they triage local corpus, they will connect to the hub and start exchanging inputs. Both hub and manager web pages will show how many inputs they send/receive from the hub.
+
+
+
+
