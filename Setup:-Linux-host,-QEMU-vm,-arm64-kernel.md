@@ -1,1 +1,0 @@
-Wiki has been moved to [syzkaller/docs](https://github.com/google/syzkaller/tree/master/docs).
